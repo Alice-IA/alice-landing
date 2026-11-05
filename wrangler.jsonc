@@ -1,0 +1,14 @@
+{
+  // La landing es estática: no hay código de Worker, solo archivos.
+  // Cloudflare genera el Worker de assets a partir de esta carpeta.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "alice-landing",
+  "compatibility_date": "2024-09-23",
+
+  "assets": {
+    "directory": "./public",
+    // Sirve index.html en "/" y respeta las rutas con y sin barra final.
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}
