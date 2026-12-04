@@ -61,8 +61,10 @@ Sitio estático sin dependencias ni paso de build. Se sirve directamente desde `
 
 ## Accesibilidad y rendimiento
 
-- Contraste verificado WCAG 2.2 AA sobre el render final.
-- Navegación por teclado en header, menú móvil (cierre con `Escape`) y preguntas frecuentes con `<details>` nativos.
-- `prefers-reduced-motion` apaga la deriva de nubes del hero, el cross-fade por scroll y las entradas animadas.
+- Contraste verificado WCAG 2.2 AA sobre el render final (incluyendo las superficies de liquid glass).
+- Patrón de marca **liquid glass** (`--glass-*` en `styles.css` y `DESIGN.md`) acotado a cuatro superficies con ilustración detrás: burbujas del hero, tarjeta activa en reposo del carrusel `#capacidades`, tarjetas de `#personalidad` (`alice-atardecer`) y pasos de `#como-funciona` (`alice-ventana` al 22–24 %). Incluye fallback sólido al 92 % bajo `@supports not (backdrop-filter: blur(1px))`.
+- Los archivos `public/assets/expr-*.{webp,avif}` permanecen en el repositorio sin borrarse, pero ya no se referencian en el sitio público.
+- Navegación por teclado en header, menú móvil (cierre con `Escape`), carrusel nativo de capacidades (`ArrowLeft`/`ArrowRight` + foco por tarjeta, sin autoplay) y preguntas frecuentes con `<details>` nativos.
+- `prefers-reduced-motion` apaga la deriva de nubes del hero, el escalado del carrusel, el cross-fade por scroll y las entradas animadas.
 - Cero contenido generado por JS: el sitio es legible y funcional con JavaScript desactivado.
 - Ver `DESIGN.md` e `IMPECCABLE.md` para la especificación completa y el comparativo antes/después.
