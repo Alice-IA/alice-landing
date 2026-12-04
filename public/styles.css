@@ -64,8 +64,8 @@ html {
 
 body {
   margin: 0;
-  background: var(--paper);
-  color: var(--ink);
+  background: var(--night);
+  color: var(--night-text);
   font-family: var(--sans);
   font-size: 1.125rem;
   line-height: 1.62;
@@ -229,6 +229,16 @@ p {
   border-color: rgba(244, 235, 221, 0.64);
 }
 
+.btn--cream {
+  background: var(--night-text);
+  color: var(--ink);
+}
+
+.btn--cream:hover {
+  background: var(--paper);
+  transform: translateY(-1px);
+}
+
 .btn--ghost-night {
   background: transparent;
   border-color: var(--border-night-strong);
@@ -261,9 +271,9 @@ p {
 }
 
 .nav.is-hero {
-  background: rgba(14, 22, 38, 0.78);
+  background: transparent;
   color: var(--night-text);
-  border-bottom-color: rgba(244, 235, 221, 0.08);
+  border-bottom-color: transparent;
 }
 
 .nav.is-day {
@@ -498,7 +508,7 @@ p {
   .hero__scrim {
     background:
       linear-gradient(100deg, rgba(14, 22, 38, 0.88) 0%, rgba(14, 22, 38, 0.68) 38%, rgba(14, 22, 38, 0.22) 68%, rgba(14, 22, 38, 0.06) 100%),
-      linear-gradient(180deg, rgba(14, 22, 38, 0.34) 0%, transparent 24%, rgba(14, 22, 38, 0.28) 76%, rgba(14, 22, 38, 0.62) 100%);
+      linear-gradient(180deg, rgba(14, 22, 38, 0.56) 0%, transparent 22%, rgba(14, 22, 38, 0.28) 76%, rgba(14, 22, 38, 0.62) 100%);
   }
 }
 
@@ -1092,85 +1102,154 @@ p {
   color: rgba(244, 235, 221, 0.88);
 }
 
-/* ============ Transición Día -> Noche (Castillo mismo encuadre) ============ */
-.dusk {
+/* ============ 6. Aprendizaje continuo (Tarjetas grimorio · versión anterior) ============ */
+.aprende-section {
   position: relative;
-  background: var(--night);
-  overflow: hidden;
-  --night-mix: 0.55;
+  isolation: isolate;
+  --rune: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M6 0 7.3 4.7 12 6 7.3 7.3 6 12 4.7 7.3 0 6 4.7 4.7Z' fill='%23D9B56D' fill-opacity='.55'/%3E%3C/svg%3E");
 }
 
-.dusk__frame {
-  position: relative;
-  width: 100%;
-  height: clamp(260px, 46vw, 540px);
-}
-
-.dusk__layer {
+.aprende-section::before {
+  content: "";
   position: absolute;
-  inset: 0;
-}
-
-.dusk__layer img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 54% 48%;
-}
-
-.dusk__layer--night {
-  opacity: var(--night-mix);
-  transition: opacity 120ms linear;
-}
-
-.dusk__feather {
-  position: absolute;
-  inset: 0;
+  inset: 6% 0 auto;
+  height: 70%;
+  z-index: -1;
   pointer-events: none;
-  background: linear-gradient(
-    180deg,
-    var(--night) 0%,
-    rgba(14, 22, 38, 0.68) 12%,
-    rgba(14, 22, 38, 0) 34%,
-    rgba(14, 22, 38, 0) 68%,
-    var(--night) 100%
-  );
+  background: radial-gradient(58% 62% at 50% 18%, rgba(110, 139, 184, 0.11) 0%, transparent 72%);
 }
 
-/* ============ 6. Cómo aprende (Noche · Tinta) ============ */
-.learn-grid {
+.aprende-section__lede {
+  margin-top: 22px;
+  max-width: 56ch;
+}
+
+.grimoire-grid {
   display: grid;
-  gap: 36px;
+  gap: 18px;
 }
 
-@media (min-width: 768px) {
-  .learn-grid {
+@media (min-width: 640px) {
+  .grimoire-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 48px 64px;
   }
 }
 
-.learn-item {
-  padding-top: 28px;
-  border-top: 1px solid var(--border-night);
+@media (min-width: 1040px) {
+  .grimoire-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
 }
 
-.learn-item h3 {
+.grimoire-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+  padding: 34px 24px 30px;
+  border-radius: var(--radius);
+  border: 1px solid rgba(110, 139, 184, 0.22);
+  background:
+    radial-gradient(130% 76% at 50% -14%, rgba(217, 181, 109, 0.11) 0%, transparent 62%),
+    linear-gradient(180deg, rgba(22, 33, 56, 0.94), rgba(14, 22, 38, 0.88));
+  box-shadow: inset 0 1px 0 rgba(217, 181, 109, 0.20);
+  transition: border-color 250ms var(--ease), transform 300ms var(--ease);
+}
+
+.grimoire-card::before {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border: 1px solid rgba(217, 181, 109, 0.14);
+  border-radius: var(--radius);
+  pointer-events: none;
+  transition: border-color 300ms var(--ease);
+}
+
+.grimoire-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background-image: var(--rune), var(--rune), var(--rune), var(--rune);
+  background-repeat: no-repeat;
+  background-size: 9px 9px;
+  background-position: 12px 12px, calc(100% - 12px) 12px, 12px calc(100% - 12px), calc(100% - 12px) calc(100% - 12px);
+  opacity: 0.72;
+  transition: opacity 300ms var(--ease);
+}
+
+.grimoire-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(217, 181, 109, 0.40);
+}
+
+.grimoire-card:hover::before {
+  border-color: rgba(217, 181, 109, 0.26);
+}
+
+.grimoire-card:hover::after {
+  opacity: 1;
+}
+
+.grimoire-card__ico {
+  width: 64px;
+  height: 64px;
+  border-radius: var(--pill);
+  display: grid;
+  place-items: center;
+  margin: 0 auto 20px;
+  border: 1px solid rgba(217, 181, 109, 0.36);
+  background:
+    radial-gradient(circle at 50% 42%, rgba(217, 181, 109, 0.24) 0%, rgba(110, 139, 184, 0.14) 46%, transparent 74%),
+    rgba(14, 22, 38, 0.60);
+  box-shadow: 0 12px 28px -12px rgba(14, 22, 38, 0.65);
+  transition: border-color 300ms var(--ease);
+}
+
+.grimoire-card__ico svg {
+  width: 23px;
+  height: 23px;
+  stroke: var(--gold-night);
+}
+
+.grimoire-card:hover .grimoire-card__ico {
+  border-color: rgba(217, 181, 109, 0.64);
+}
+
+.grimoire-card h3 {
+  font-family: var(--serif);
+  font-weight: 600;
   font-size: 1.5rem;
-  line-height: 1.18;
+  line-height: 1.22;
+  letter-spacing: -0.01em;
   color: var(--night-text);
+  margin-bottom: 14px;
 }
 
-.learn-item p {
-  margin-top: 14px;
+.grimoire-card p {
   font-size: 1rem;
+  line-height: 1.6;
+  color: var(--night-muted);
+  text-align: center;
+  margin-inline: auto;
+}
+
+.grimoire-card .grimoire-card__eg {
+  margin-top: auto;
+  padding-top: 20px;
+  font-size: 0.875rem;
+  line-height: 1.58;
   color: var(--night-muted);
 }
 
-.learn-item .learn-item__note {
-  margin-top: 16px;
+.grimoire-card__eg::before {
+  content: "✦";
+  display: block;
+  margin-bottom: 12px;
   font-size: 0.875rem;
-  color: var(--blue-night);
+  color: rgba(217, 181, 109, 0.68);
 }
 
 /* ============ 7. Privacidad ============ */
@@ -1257,45 +1336,85 @@ p {
   color: var(--night-text);
 }
 
-/* ============ 9. Acceso (Dos columnas sobrias) ============ */
+/* ============ 9. Acceso (Versión anterior · castillos flotantes) ============ */
+.acceso-section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.acceso__bg {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+}
+
+.acceso__bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 55% 50%;
+  opacity: 0.42;
+  filter: saturate(0.95);
+}
+
+@media (min-width: 620px) {
+  .acceso__bg img {
+    opacity: 0.58;
+  }
+}
+
+.acceso-section::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(100deg, rgba(14, 22, 38, 0.90) 0%, rgba(14, 22, 38, 0.66) 36%, transparent 74%),
+    linear-gradient(180deg, var(--night) 0%, transparent 10%, transparent 90%, var(--night) 100%);
+}
+
 .plans {
   display: grid;
-  gap: 24px;
+  gap: 20px;
 }
 
 @media (min-width: 820px) {
   .plans {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 32px;
+    gap: 24px;
   }
 }
 
 .plan {
   display: flex;
   flex-direction: column;
-  padding: 36px 32px;
+  padding: 38px 34px 40px;
   border-radius: var(--radius);
-  border: 1px solid var(--border-night);
-  background: var(--night-elevated);
+  border: 1px solid rgba(244, 235, 221, 0.14);
+  background: rgba(14, 22, 38, 0.56);
 }
 
-.plan--active {
-  border-color: rgba(217, 181, 109, 0.45);
+.plan--now {
+  border-color: rgba(217, 181, 109, 0.36);
+  background: linear-gradient(170deg, rgba(217, 181, 109, 0.10), rgba(22, 33, 56, 0.62) 38%, rgba(14, 22, 38, 0.52) 100%);
 }
 
 .plan__head h3 {
   font-family: var(--sans);
-  font-size: 1rem;
+  font-size: 1.125rem;
   font-weight: 600;
-  color: var(--night-muted);
+  color: var(--night-text);
+  margin-bottom: 12px;
 }
 
 .plan__figure {
-  margin-top: 12px;
   font-family: var(--serif);
   font-size: clamp(2.25rem, 4vw, 3.375rem);
   font-weight: 500;
-  line-height: 1.05;
+  line-height: 1.02;
   letter-spacing: -0.025em;
   font-variant-numeric: tabular-nums;
   color: var(--night-text);
@@ -1303,37 +1422,52 @@ p {
 
 .plan__unit {
   display: block;
-  margin-top: 8px;
+  margin-top: 10px;
   font-family: var(--sans);
   font-size: 0.875rem;
   font-weight: 400;
-  letter-spacing: 0;
+  letter-spacing: 0.01em;
   color: var(--night-muted);
 }
 
-.plan__list {
+.plan__ticks {
   list-style: none;
   margin: 28px 0 36px;
-  padding: 24px 0 0;
-  border-top: 1px solid var(--border-night);
+  padding: 0;
   display: grid;
-  gap: 12px;
+  gap: 14px;
+}
+
+.plan__ticks li {
+  position: relative;
+  padding-left: 28px;
   font-size: 1rem;
-  color: var(--night-muted);
+  line-height: 1.55;
+  color: rgba(244, 235, 221, 0.90);
+}
+
+.plan__ticks li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.42em;
+  width: 13px;
+  height: 13px;
+  border-radius: var(--pill);
+  border: 1px solid var(--gold-night);
+  background: rgba(217, 181, 109, 0.22);
 }
 
 .plan .btn {
   margin-top: auto;
-  align-self: flex-start;
+  width: 100%;
+  justify-content: center;
+  min-height: 50px;
 }
 
 @media (max-width: 620px) {
   .plan {
     padding: 28px 24px;
-  }
-
-  .plan .btn {
-    width: 100%;
   }
 }
 
@@ -1555,7 +1689,10 @@ p {
   .faq__plus,
   .cap-arrow,
   .cap-dot span,
-  .dusk__layer--night {
+  .grimoire-card,
+  .grimoire-card::before,
+  .grimoire-card::after,
+  .grimoire-card__ico {
     transition: none;
   }
 }

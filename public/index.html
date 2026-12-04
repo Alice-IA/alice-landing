@@ -31,14 +31,14 @@
 <style>
 :root{--paper:#F8F5EF;--ink:#0E1626;--night:#0E1626;--night-text:#F4EBDD;--gold-night:#D9B56D;--glass-tint-dark:rgba(18,27,46,.55);--glass-blur:18px;--glass-saturate:1.35;--glass-edge:rgba(255,255,255,.42);--glass-shadow:0 24px 60px -24px rgba(14,22,38,.45);--serif:"Newsreader",Georgia,serif;--sans:"Hanken Grotesk",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--wrap:1200px;--pill:999px;--nav-h:72px}
 *,*::before,*::after{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:1.125rem;line-height:1.62;overflow-x:clip}
+body{margin:0;background:var(--night);color:var(--night-text);font-family:var(--sans);font-size:1.125rem;line-height:1.62;overflow-x:clip}
 a{color:inherit;text-decoration:none}
 h1,h2,h3{margin:0;font-family:var(--serif);font-weight:500;line-height:1.05;letter-spacing:-.028em}
 h2{font-size:clamp(2.25rem,4.2vw,3.375rem)}
 h3{font-size:1.5rem}
 p{margin:0}
 .wrap{width:min(100% - 40px,var(--wrap));margin-inline:auto}
-.nav{position:fixed;inset:0 0 auto;z-index:50;background:rgba(14,22,38,.78);color:var(--night-text);border-bottom:1px solid rgba(244,235,221,.08)}
+.nav{position:fixed;inset:0 0 auto;z-index:50;background:transparent;color:var(--night-text);border-bottom:1px solid transparent}
 .nav__inner{display:flex;align-items:center;gap:32px;height:var(--nav-h)}
 .brand{font-family:var(--serif);font-size:1.5rem;font-weight:600;letter-spacing:.04em;line-height:1}
 .brand__dot{color:var(--gold-night)}
@@ -106,7 +106,7 @@ p{margin:0}
 <main id="contenido">
 
   <!-- 1. HERO (DÍA + 6 BURBUJAS LIQUID GLASS) -->
-  <section class="hero" id="top">
+  <section class="hero" id="top" data-nav-theme="transparent">
     <picture class="hero__media">
       <source type="image/avif" srcset="assets/alice-hero-dia-768.avif 768w, assets/alice-hero-dia-1280.avif 1280w, assets/alice-hero-dia-1920.avif 1920w" sizes="100vw">
       <source type="image/webp" srcset="assets/alice-hero-dia-768.webp 768w, assets/alice-hero-dia-1280.webp 1280w, assets/alice-hero-dia-1920.webp 1920w" sizes="100vw">
@@ -165,7 +165,7 @@ p{margin:0}
   </section>
 
   <!-- 2. ASÍ SE VE (DÍA · PAPEL) -->
-  <section class="section theme-day" id="como-es">
+  <section class="section theme-day" id="como-es" data-nav-theme="day">
     <div class="wrap">
       <div class="section-head section-head--split" data-reveal>
         <h2 class="section__title">Trabaja con ella,<br>donde <span class="accent-word">sea.</span></h2>
@@ -187,7 +187,7 @@ p{margin:0}
   </section>
 
   <!-- 3. LO QUE HACE (CARRUSEL NATIVO CON TARJETA ACTIVA LIQUID GLASS) -->
-  <section class="section cap-section theme-night" id="capacidades">
+  <section class="section cap-section theme-night" id="capacidades" data-nav-theme="transparent">
     <picture class="cap-section__bg" aria-hidden="true">
       <source type="image/avif" srcset="assets/castillo-dia-768.avif 768w, assets/castillo-dia-1280.avif 1280w, assets/castillo-dia-1920.avif 1920w" sizes="100vw">
       <source type="image/webp" srcset="assets/castillo-dia-768.webp 768w, assets/castillo-dia-1280.webp 1280w, assets/castillo-dia-1920.webp 1920w" sizes="100vw">
@@ -263,7 +263,7 @@ p{margin:0}
   </section>
 
   <!-- 4. PERSONALIDAD ÚNICA (ALICE ATARDECER + 3 TARJETAS LIQUID GLASS) -->
-  <section class="section persona-section theme-night" id="personalidad">
+  <section class="section persona-section theme-night" id="personalidad" data-nav-theme="transparent">
     <picture class="persona-section__bg" aria-hidden="true">
       <source type="image/avif" srcset="assets/alice-atardecer-768.avif 768w, assets/alice-atardecer-1280.avif 1280w, assets/alice-atardecer-1920.avif 1920w" sizes="100vw">
       <source type="image/webp" srcset="assets/alice-atardecer-768.webp 768w, assets/alice-atardecer-1280.webp 1280w, assets/alice-atardecer-1920.webp 1920w" sizes="100vw">
@@ -303,7 +303,7 @@ p{margin:0}
   </section>
 
   <!-- 5. CÓMO FUNCIONA (ALICE VENTANA + 3 TARJETAS LIQUID GLASS) -->
-  <section class="section how-section theme-night" id="como-funciona">
+  <section class="section how-section theme-night" id="como-funciona" data-nav-theme="transparent">
     <picture class="how-section__bg" aria-hidden="true">
       <source type="image/avif" srcset="assets/alice-ventana.avif">
       <img src="assets/alice-ventana.webp" width="1400" height="769" loading="lazy" decoding="async" alt="">
@@ -335,63 +335,86 @@ p{margin:0}
     </div>
   </section>
 
-  <!-- TRANSICIÓN DE LUZ: CASTILLO DÍA -> CASTILLO NOCHE -->
-  <div class="dusk" data-dusk aria-hidden="true">
-    <div class="dusk__frame">
-      <picture class="dusk__layer dusk__layer--day">
-        <source type="image/avif" srcset="assets/castillo-dia-768.avif 768w, assets/castillo-dia-1280.avif 1280w, assets/castillo-dia-1920.avif 1920w" sizes="100vw">
-        <source type="image/webp" srcset="assets/castillo-dia-768.webp 768w, assets/castillo-dia-1280.webp 1280w, assets/castillo-dia-1920.webp 1920w" sizes="100vw">
-        <img src="assets/castillo-dia-1280.webp" width="1920" height="814" loading="lazy" decoding="async" alt="">
-      </picture>
-      <picture class="dusk__layer dusk__layer--night">
-        <source type="image/avif" srcset="assets/castillo-noche-768.avif 768w, assets/castillo-noche-1280.avif 1280w, assets/castillo-noche-1920.avif 1920w" sizes="100vw">
-        <source type="image/webp" srcset="assets/castillo-noche-768.webp 768w, assets/castillo-noche-1280.webp 1280w, assets/castillo-noche-1920.webp 1920w" sizes="100vw">
-        <img src="assets/castillo-noche-1280.webp" width="1920" height="814" loading="lazy" decoding="async" alt="">
-      </picture>
-      <div class="dusk__feather"></div>
-    </div>
-  </div>
-
-  <!-- 6. CÓMO APRENDE (NOCHE · TINTA) -->
-  <section class="section theme-night" id="aprende">
+  <!-- 6. CÓMO APRENDE (VERSIÓN GRIMORIO DE 4 TARJETAS) -->
+  <section class="section theme-night aprende-section" id="aprende" data-nav-theme="night">
     <div class="wrap">
-      <div class="section-head section-head--split" data-reveal>
+      <div class="section-head">
         <h2 class="section__title">Aprende mientras<br><span class="accent-word">duermes.</span></h2>
-        <p class="section__lede">
-          Casi todos los asistentes solo trabajan cuando les escribes. Alice recuerda y ordena lo hablado mientras no están conversando, para llegar mejor preparada la próxima vez.
+        <p class="section__lede aprende-section__lede">
+          Casi todos los asistentes solo trabajan cuando les escribes. Alice recuerda y ordena lo hablado mientras no están conversando, para llegar mejor preparada a la siguiente charla.
         </p>
       </div>
 
-      <div class="learn-grid">
-        <article class="learn-item" data-reveal>
-          <h3>Ordena lo hablado en calma</h3>
-          <p>En sus ratos libres repasa lo que le contaste, conecta ideas y guarda conclusiones útiles. Cuando vuelves a escribirle, ese trabajo ya está hecho.</p>
-          <p class="learn-item__note">No reinicia su criterio: construye contexto a partir de su propia experiencia contigo.</p>
+      <div class="grimoire-grid">
+        <article class="grimoire-card">
+          <span class="grimoire-card__ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11Z"/>
+            </svg>
+          </span>
+          <h3>Aprende mientras duermes</h3>
+          <p>
+            En sus ratos libres revisa lo que le contaste, saca conclusiones y las guarda. Cuando vuelves a escribirle, el trabajo de pensar ya está hecho.
+          </p>
+          <p class="grimoire-card__eg">
+            Recuerda y ordena lo hablado mientras no están conversando, aprendiendo de su propia experiencia contigo.
+          </p>
         </article>
 
-        <article class="learn-item" data-reveal>
-          <h3>Tu equipo en segundo plano</h3>
-          <p>Cuando le pides algo grande no avanza línea por línea. Reparte el trabajo entre subagentes en paralelo y después reúne todo en una sola respuesta clara.</p>
-          <p class="learn-item__note">Comparar cinco tiendas, revisar una bandeja completa o cruzar documentos ocurre sin bloquearte.</p>
+        <article class="grimoire-card">
+          <span class="grimoire-card__ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="6" r="2.5"/>
+              <circle cx="5.5" cy="17" r="2.5"/>
+              <circle cx="18.5" cy="17" r="2.5"/>
+              <path d="M12 8.5v3M12 11.5 6.8 15M12 11.5l5.2 3.5"/>
+            </svg>
+          </span>
+          <h3>Tu equipo invisible</h3>
+          <p>
+            Para un trabajo grande no lo hace todo sola. Reparte la tarea entre subagentes que avanzan en paralelo y después une los resultados en una sola respuesta.
+          </p>
+          <p class="grimoire-card__eg">
+            Investigar cinco tiendas a la vez, revisar una bandeja entera o comparar documentos: el trabajo pesado ocurre en segundo plano.
+          </p>
         </article>
 
-        <article class="learn-item" data-reveal>
+        <article class="grimoire-card">
+          <span class="grimoire-card__ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19.5V5.5a1 1 0 0 1 1-1h9l6 6v9a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1Z"/>
+              <path d="M14 4.5v6h6M8 13h8M8 16.5h5"/>
+            </svg>
+          </span>
           <h3>Su memoria tiene historial</h3>
-          <p>Cada cosa que aprende queda registrada como una versión nueva. Puedes ver qué cambió, cuándo ocurrió y deshacerlo si algo no te sirve.</p>
-          <p class="learn-item__note">Su memoria no es una caja negra que se degrada sola: es un historial legible que tú auditas.</p>
+          <p>
+            Lo que aprende queda registrado como una versión más de su memoria. Se puede revisar qué cambió, cuándo y por qué, y deshacerlo si algo salió mal.
+          </p>
+          <p class="grimoire-card__eg">
+            Su memoria no es una caja negra que se degrada sola: es un historial legible que tú puedes auditar.
+          </p>
         </article>
 
-        <article class="learn-item" data-reveal>
-          <h3>La misma Alice en cada canal</h3>
-          <p>Conecta WhatsApp, Telegram, Discord o Slack y sigue la conversación donde ya pasas tu día, sin abrir otra pestaña ni explicar de nuevo.</p>
-          <p class="learn-item__note">Le escribes por WhatsApp en la calle y continúas en Slack desde tu computadora.</p>
+        <article class="grimoire-card">
+          <span class="grimoire-card__ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9.6 9.6 0 0 1-2.7-.4L4 21l1.4-4.1A8.2 8.2 0 0 1 3 11.5a8.4 8.4 0 0 1 9-8.4 8.4 8.4 0 0 1 9 8.4Z"/>
+            </svg>
+          </span>
+          <h3>Conecta tu WhatsApp, Telegram, Discord o Slack</h3>
+          <p>
+            Alice responde donde tú estés. Conecta tu cuenta y sigue la conversación en la app donde ya vives, sin abrir otra pestaña ni recordar dónde hablaron.
+          </p>
+          <p class="grimoire-card__eg">
+            La misma Alice, el mismo historial y la misma memoria en todos los canales. Le hablas por WhatsApp y sigues en Slack desde la computadora.
+          </p>
         </article>
       </div>
     </div>
   </section>
 
   <!-- 7. PRIVACIDAD (NOCHE · TINTA) -->
-  <section class="section theme-night section--ruled-night" id="privacidad">
+  <section class="section theme-night section--ruled-night" id="privacidad" data-nav-theme="night">
     <div class="wrap split-editorial">
       <div class="split-editorial__lead" data-reveal>
         <h2 class="section__title">Lo que le cuentas se queda <span class="accent-word">contigo.</span></h2>
@@ -425,7 +448,7 @@ p{margin:0}
   </section>
 
   <!-- 8. LÍMITES (NOCHE · SUPERFICIE HONESTA CON PESO EDITORIAL) -->
-  <section class="section theme-night-elevated" id="limites">
+  <section class="section theme-night-elevated" id="limites" data-nav-theme="night">
     <div class="wrap">
       <div class="section-head section-head--split" data-reveal>
         <h2 class="section__title">Lo que Alice <span class="accent-word">no</span> hace.</h2>
@@ -445,40 +468,41 @@ p{margin:0}
     </div>
   </section>
 
-  <!-- 9. ACCESO (NOCHE · TINTA — ÚNICA MENCIÓN DE BETA) -->
-  <section class="section theme-night" id="acceso">
+  <!-- 9. ACCESO (VERSIÓN ANTERIOR CON CASTILLOS FLOTANTES · ÚNICA MENCIÓN DE BETA) -->
+  <section class="section theme-night acceso-section" id="acceso" data-nav-theme="transparent">
+    <picture class="acceso__bg" aria-hidden="true">
+      <source type="image/avif" srcset="assets/castillos.avif">
+      <img src="assets/castillos.webp" width="1900" height="635" loading="lazy" decoding="async" alt="">
+    </picture>
     <div class="wrap">
-      <div class="section-head section-head--split" data-reveal>
+      <div class="section-head">
         <h2 class="section__title">Beta privada,<br>por <span class="accent-word">invitación.</span></h2>
-        <p class="section__lede">
-          Abrimos lugares poco a poco para cuidar la calidad y el espacio dedicado de cada persona.
-        </p>
       </div>
 
       <div class="plans">
-        <article class="plan plan--active" data-reveal>
+        <article class="plan plan--now">
           <div class="plan__head">
             <h3>Acceso de amigos</h3>
             <p class="plan__figure">Gratis</p>
           </div>
-          <ul class="plan__list">
+          <ul class="plan__ticks">
             <li>Tu propia Alice dedicada</li>
-            <li>Sandbox privado activo 24/7</li>
-            <li>Texto y notas de voz por WhatsApp</li>
-            <li>Todas sus capacidades desde el día uno</li>
+            <li>Sandbox dedicado 24/7</li>
+            <li>Texto y mensajes de voz por WhatsApp</li>
+            <li>Todas sus capacidades desde el inicio</li>
           </ul>
-          <a class="btn btn--gold" href="#invitacion">Pide invitación</a>
+          <a class="btn btn--cream" href="#invitacion">Pide invitación</a>
         </article>
 
-        <article class="plan" data-reveal>
+        <article class="plan">
           <div class="plan__head">
             <h3>Cuota mensual</h3>
             <p class="plan__figure">50 M <span class="plan__unit">tokens al mes</span></p>
           </div>
-          <ul class="plan__list">
+          <ul class="plan__ticks">
             <li>Disponible en la apertura general</li>
-            <li>Cuota mensual de 50 M de tokens</li>
-            <li>Sin precios publicados por ahora</li>
+            <li>Cuota de uso mensual incluida</li>
+            <li>Precio por anunciar</li>
           </ul>
           <a class="btn btn--ghost-night" href="#invitacion">Únete a la lista</a>
         </article>
@@ -487,7 +511,7 @@ p{margin:0}
   </section>
 
   <!-- 10. PREGUNTAS (NOCHE · TINTA) -->
-  <section class="section theme-night section--ruled-night" id="preguntas">
+  <section class="section theme-night section--ruled-night" id="preguntas" data-nav-theme="night">
     <div class="wrap faq">
       <div class="faq__side" data-reveal>
         <h2 class="section__title">Lo que la gente pregunta <span class="accent-word">primero.</span></h2>
@@ -537,7 +561,7 @@ p{margin:0}
   </section>
 
   <!-- 11. CTA FINAL (NOCHE · CIERRE) -->
-  <section class="cta-final theme-night" id="invitacion">
+  <section class="cta-final theme-night" id="invitacion" data-nav-theme="transparent">
     <picture class="cta-final__media" aria-hidden="true">
       <source type="image/avif" srcset="assets/alice-cierre-noche-768.avif 768w, assets/alice-cierre-noche-1280.avif 1280w, assets/alice-cierre-noche-1900.avif 1900w" sizes="100vw">
       <source type="image/webp" srcset="assets/alice-cierre-noche-768.webp 768w, assets/alice-cierre-noche-1280.webp 1280w, assets/alice-cierre-noche-1900.webp 1900w" sizes="100vw">

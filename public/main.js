@@ -44,33 +44,33 @@
     });
   }
 
-  /* 3. Nav adaptativo (hero -> papel día en #como-es -> tinta noche desde #capacidades) y cross-fade */
+  /* 3. Nav adaptativo: transparente en el top o sobre cualquier sección con imagen;
+        papel día o tinta noche en el resto de las secciones */
   var nav = document.getElementById('nav');
-  var hero = document.querySelector('.hero');
-  var dusk = document.querySelector('[data-dusk]');
-  var firstNight = document.getElementById('capacidades');
+  var themedSections = Array.prototype.slice.call(document.querySelectorAll('[data-nav-theme]'));
   var ticking = false;
 
   function updateScroll() {
     ticking = false;
+    if (!nav) return;
     var y = window.scrollY;
+    var theme = 'transparent';
 
-    if (nav && hero) {
-      var heroEnd = hero.offsetHeight - 88;
-      var nightStart = firstNight ? firstNight.offsetTop - 72 : Infinity;
-      var state = y < heroEnd ? 'is-hero' : (y >= nightStart ? 'is-night' : 'is-day');
-      if (!nav.classList.contains(state)) {
-        nav.classList.remove('is-hero', 'is-day', 'is-night');
-        nav.classList.add(state);
+    if (y > 16) {
+      theme = 'night';
+      for (var i = 0; i < themedSections.length; i++) {
+        var rect = themedSections[i].getBoundingClientRect();
+        if (rect.top <= 36 && rect.bottom > 36) {
+          theme = themedSections[i].getAttribute('data-nav-theme') || 'night';
+          break;
+        }
       }
     }
 
-    if (dusk && !reduceQ.matches) {
-      var r = dusk.getBoundingClientRect();
-      var vh = window.innerHeight || 800;
-      var progress = (vh - r.top) / (vh + r.height);
-      var clamped = Math.min(Math.max((progress - 0.15) / 0.7, 0), 1);
-      dusk.style.setProperty('--night-mix', clamped.toFixed(3));
+    var state = theme === 'transparent' ? 'is-hero' : (theme === 'day' ? 'is-day' : 'is-night');
+    if (!nav.classList.contains(state)) {
+      nav.classList.remove('is-hero', 'is-day', 'is-night');
+      nav.classList.add(state);
     }
   }
 
@@ -178,6 +178,7 @@
   }
 
   /* 5. Pausar deriva de nubes cuando el hero sale de vista o la pestaña se oculta */
+  var hero = document.querySelector('.hero');
   if (hero && 'IntersectionObserver' in window) {
     new IntersectionObserver(function (entries) {
       root.classList.toggle('hero-away', !entries[0].isIntersecting);
