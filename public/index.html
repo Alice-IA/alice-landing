@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Alice — Asistente personal con memoria que aprende de ti</title>
-<meta name="description" content="Alice es tu asistente personal con memoria que persiste entre conversaciones. Habla con ella desde la app o tu celular. Beta privada por invitación.">
-<meta name="theme-color" content="#F8F5EF">
+<meta name="description" content="El futuro de la asistencia personal, diseñada para estar de tu lado. Alice recuerda lo que le cuentas y mejora con cada conversación.">
+<meta name="theme-color" content="#0E1626">
 <link rel="canonical" href="https://alice.mi-dominio.dev/">
 <meta property="og:title" content="Alice — Asistente personal con memoria que aprende de ti">
-<meta property="og:description" content="Recuerda lo que le cuentas, organiza tu semana y mejora con cada conversación. Beta privada por invitación.">
+<meta property="og:description" content="El futuro de la asistencia personal, diseñada para estar de tu lado. Recuerda lo que le cuentas y mejora con cada conversación.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://alice.mi-dominio.dev/">
 <meta property="og:locale" content="es_MX">
@@ -18,7 +18,7 @@
 <meta property="og:image:alt" content="Alice mirando un castillo flotante bajo un cielo azul de día.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Alice — Asistente personal con memoria que aprende de ti">
-<meta name="twitter:description" content="Recuerda lo que le cuentas, organiza tu semana y mejora con cada conversación. Beta privada por invitación.">
+<meta name="twitter:description" content="El futuro de la asistencia personal, diseñada para estar de tu lado.">
 <meta name="twitter:image" content="https://alice.mi-dominio.dev/assets/og-image.jpg">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="preload" as="image" type="image/avif" fetchpriority="high"
@@ -29,7 +29,7 @@
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet"></noscript>
 <style>
-:root{--paper:#F8F5EF;--ink:#0E1626;--night:#0E1626;--night-text:#F4EBDD;--gold-night:#D9B56D;--serif:"Newsreader",Georgia,serif;--sans:"Hanken Grotesk",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--wrap:1200px;--pill:999px;--nav-h:72px}
+:root{--paper:#F8F5EF;--ink:#0E1626;--night:#0E1626;--night-text:#F4EBDD;--gold-night:#D9B56D;--glass-tint-dark:rgba(18,27,46,.55);--glass-blur:18px;--glass-saturate:1.35;--glass-edge:rgba(255,255,255,.42);--glass-shadow:0 24px 60px -24px rgba(14,22,38,.45);--serif:"Newsreader",Georgia,serif;--sans:"Hanken Grotesk",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--wrap:1200px;--pill:999px;--nav-h:72px}
 *,*::before,*::after{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:1.125rem;line-height:1.62;overflow-x:clip}
 a{color:inherit;text-decoration:none}
@@ -45,18 +45,20 @@ p{margin:0}
 .nav__links,.nav__cta,.menu{display:none}
 .nav__toggle{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;width:44px;height:44px;margin-left:auto;background:0;border:0;color:inherit}
 .nav__toggle span{display:block;width:22px;height:1.5px;background:currentColor}
-.hero{position:relative;min-height:min(100svh,880px);display:flex;align-items:flex-end;padding:calc(var(--nav-h) + 56px) 20px 56px;background:var(--night);color:var(--night-text);overflow:hidden;isolation:isolate}
+.hero{position:relative;min-height:min(100svh,880px);display:flex;flex-direction:column;justify-content:flex-end;padding:calc(var(--nav-h) + 56px) 20px 44px;background:var(--night);color:var(--night-text);overflow:hidden;isolation:isolate}
 .hero__media{position:absolute;inset:0;z-index:-3}.hero__media img{width:100%;height:100%;object-fit:cover;object-position:62% 38%}
 .hero__scrim{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(14,22,38,.44) 0%,rgba(14,22,38,.24) 36%,rgba(14,22,38,.86) 86%,rgba(14,22,38,.94) 100%)}
 .hero__inner{width:100%;max-width:var(--wrap);margin-inline:auto}.hero__copy{max-width:560px}
 .hero__title{font-size:clamp(2.5rem,6vw,4.75rem);line-height:1.04;letter-spacing:-.032em;color:var(--night-text)}.hero__title .accent-word{color:var(--gold-night)}
-.hero__sub{margin-top:24px;max-width:44ch;font-size:1.125rem;color:rgba(244,235,221,.92)}.hero__actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.hero__sub{margin-top:24px;max-width:48ch;font-size:1.125rem;line-height:1.55;color:rgba(244,235,221,.94)}.hero__actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 22px;border-radius:var(--pill);border:1px solid transparent;font-size:1rem;font-weight:600;line-height:1.2}
 .btn--lg{min-height:50px;padding:14px 28px;font-size:1rem}.btn--gold{background:var(--gold-night);color:var(--ink)}
 .btn--ghost-hero{background:rgba(14,22,38,.42);border-color:rgba(244,235,221,.38);color:var(--night-text)}.ico{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.75}
-.hero__meta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;margin-top:28px}.pill{display:inline-flex;align-items:center;min-height:32px;padding:4px 14px;border-radius:var(--pill);border:1px solid rgba(244,235,221,.28);background:rgba(14,22,38,.56);font-size:.875rem}
-.hero__channels{font-size:.875rem;color:rgba(244,235,221,.86)}
-@media (min-width:900px){.nav__links,.nav__cta{display:inline-flex}.nav__links{gap:28px;margin-left:auto}.nav__toggle{display:none}.hero{align-items:center;padding:calc(var(--nav-h) + 64px) 32px 80px}.hero__media img{object-position:56% 42%}}
+.hero__chips{list-style:none;margin:36px auto 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:560px}
+.chip{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:8px 16px;border-radius:var(--pill);background:var(--glass-tint-dark);border:1px solid rgba(244,235,221,.22);color:var(--night-text);font-size:.875rem;font-weight:500;line-height:1.25}
+.chip__star{width:12px;height:12px;flex:none;fill:var(--gold-night)}
+@media (min-width:680px){.hero__chips{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}}
+@media (min-width:900px){.nav__links,.nav__cta{display:inline-flex}.nav__links{gap:28px;margin-left:auto}.nav__toggle{display:none}.hero{justify-content:center;padding:calc(var(--nav-h) + 64px) 32px 64px}.hero__media img{object-position:56% 42%}.hero__sub{font-size:1.25rem}}
 </style>
 <link rel="preload" as="style" href="styles.css" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="styles.css"></noscript>
@@ -68,7 +70,7 @@ p{margin:0}
   "applicationCategory": "ProductivityApplication",
   "operatingSystem": "Web, WhatsApp, Telegram, Discord, Slack",
   "inLanguage": "es-MX",
-  "description": "Asistente personal digital con memoria persistente entre conversaciones y sandbox privado 24/7. Acceso en beta privada por invitación."
+  "description": "Asistente personal digital con memoria persistente entre conversaciones y sandbox privado 24/7. Acceso por invitación."
 }
 </script>
 </head>
@@ -103,7 +105,7 @@ p{margin:0}
 
 <main id="contenido">
 
-  <!-- 1. HERO (DÍA) -->
+  <!-- 1. HERO (DÍA + 6 BURBUJAS LIQUID GLASS) -->
   <section class="hero" id="top">
     <picture class="hero__media">
       <source type="image/avif" srcset="assets/alice-hero-dia-768.avif 768w, assets/alice-hero-dia-1280.avif 1280w, assets/alice-hero-dia-1920.avif 1920w" sizes="100vw">
@@ -122,7 +124,7 @@ p{margin:0}
           de ti.
         </h1>
         <p class="hero__sub">
-          Hablas con ella en la app o desde tu celular. Recuerda lo que le cuentas y mejora con cada conversación.
+          El futuro de la asistencia personal, diseñada para estar de tu lado.
         </p>
         <div class="hero__actions">
           <a class="btn btn--gold btn--lg" href="#invitacion">
@@ -131,11 +133,34 @@ p{margin:0}
           </a>
           <a class="btn btn--ghost-hero btn--lg" href="#como-es">Ver cómo es</a>
         </div>
-        <div class="hero__meta">
-          <span class="pill">Beta privada · por invitación</span>
-          <span class="hero__channels">App, WhatsApp, Telegram, Discord y Slack</span>
-        </div>
       </div>
+
+      <ul class="hero__chips" aria-label="Canales y pilares de Alice">
+        <li class="chip">
+          <svg class="chip__star" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 0L7.4 4.6L12 6L7.4 7.4L6 12L4.6 7.4L0 6L4.6 4.6Z"/></svg>
+          <span>App</span>
+        </li>
+        <li class="chip">
+          <svg class="chip__star" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 0L7.4 4.6L12 6L7.4 7.4L6 12L4.6 7.4L0 6L4.6 4.6Z"/></svg>
+          <span>WhatsApp</span>
+        </li>
+        <li class="chip">
+          <svg class="chip__star" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 0L7.4 4.6L12 6L7.4 7.4L6 12L4.6 7.4L0 6L4.6 4.6Z"/></svg>
+          <span>Telegram</span>
+        </li>
+        <li class="chip">
+          <svg class="chip__star" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 0L7.4 4.6L12 6L7.4 7.4L6 12L4.6 7.4L0 6L4.6 4.6Z"/></svg>
+          <span>Discord</span>
+        </li>
+        <li class="chip">
+          <svg class="chip__star" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 0L7.4 4.6L12 6L7.4 7.4L6 12L4.6 7.4L0 6L4.6 4.6Z"/></svg>
+          <span>Sandbox privado 24/7</span>
+        </li>
+        <li class="chip">
+          <svg class="chip__star" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 0L7.4 4.6L12 6L7.4 7.4L6 12L4.6 7.4L0 6L4.6 4.6Z"/></svg>
+          <span>Memoria persistente</span>
+        </li>
+      </ul>
     </div>
   </section>
 
@@ -161,143 +186,147 @@ p{margin:0}
     </div>
   </section>
 
-  <!-- 3. LO QUE HACE (DÍA · PAPEL) -->
-  <section class="section theme-day section--ruled" id="capacidades">
-    <div class="wrap split-editorial">
-      <div class="split-editorial__lead" data-reveal>
+  <!-- 3. LO QUE HACE (CARRUSEL NATIVO CON TARJETA ACTIVA LIQUID GLASS) -->
+  <section class="section cap-section theme-night" id="capacidades">
+    <picture class="cap-section__bg" aria-hidden="true">
+      <source type="image/avif" srcset="assets/castillo-dia-768.avif 768w, assets/castillo-dia-1280.avif 1280w, assets/castillo-dia-1920.avif 1920w" sizes="100vw">
+      <source type="image/webp" srcset="assets/castillo-dia-768.webp 768w, assets/castillo-dia-1280.webp 1280w, assets/castillo-dia-1920.webp 1920w" sizes="100vw">
+      <img src="assets/castillo-dia-1280.webp" width="1920" height="814" loading="lazy" decoding="async" alt="">
+    </picture>
+    <div class="cap-section__scrim" aria-hidden="true"></div>
+
+    <div class="wrap">
+      <div class="section-head section-head--split" data-reveal>
         <h2 class="section__title">Olvídate de tareas fastidiosas y disfruta de <span class="accent-word">tu día.</span></h2>
         <p class="section__lede">
           Correo, calendario, entregas e investigación en una misma conversación que no se reinicia cada mañana.
         </p>
       </div>
+    </div>
 
-      <div class="cap-list">
-        <article class="cap-item" data-reveal>
-          <h3>Recuerda lo importante</h3>
-          <p>Guarda tus proyectos, preferencias y contexto para usarlos desde la siguiente charla sin que repitas nada.</p>
-          <p class="cap-item__eg">Conoce tu horario y tus pendientes de la semana desde el primer saludo.</p>
-        </article>
+    <div class="cap-carousel" data-carousel role="region" aria-roledescription="carrusel" aria-label="Capacidades de Alice">
+      <button class="cap-arrow cap-arrow--prev" type="button" data-carousel-prev aria-label="Capacidad anterior">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+      </button>
 
-        <article class="cap-item" data-reveal>
-          <h3>Se anticipa a tiempo</h3>
-          <p>Te escribe sola cuando algo requiere atención: recordatorios, avisos y seguimiento sin que le preguntes.</p>
-          <p class="cap-item__eg">Le cuentas que el miércoles tienes examen y media hora antes ya te avisó.</p>
-        </article>
-
-        <article class="cap-item" data-reveal>
-          <h3>Organiza tu semana</h3>
-          <p>Acomoda horarios y pendientes en tu calendario, con color por materia y alertas cuando toca moverte.</p>
-          <p class="cap-item__eg">Siete materias y tus entregas, cada una en su bloque.</p>
-        </article>
-
-        <article class="cap-item" data-reveal>
-          <h3>Te contesta el correo</h3>
-          <p>Revisa tu bandeja, separa lo urgente y deja listo cada borrador para que tú decidas antes de enviar.</p>
-          <p class="cap-item__eg">Resume los correos del día y prepara la respuesta en tu tono.</p>
-        </article>
-
-        <article class="cap-item" data-reveal>
-          <h3>Te arma tus entregas</h3>
-          <p>Convierte un tema en un documento en Word, PDF o Docs escrito a tu manera y con el formato pedido.</p>
-          <p class="cap-item__eg">Respeta fuente, interlineado y extensión desde el primer borrador.</p>
-        </article>
-
-        <article class="cap-item" data-reveal>
+      <div class="cap-track" data-carousel-track>
+        <article class="cap-card" tabindex="0" data-carousel-card data-title="Investiga y compara por ti">
           <h3>Investiga y compara por ti</h3>
           <p>Busca en la web, navega sitios y compara opciones reales para que elijas sin abrir veinte pestañas.</p>
-          <p class="cap-item__eg">Le pides una lámpara y vuelve con precios, envíos y tiempos de entrega.</p>
+          <p class="cap-card__eg">Le pides una lámpara y vuelve con precios, envíos y tiempos de entrega.</p>
+        </article>
+
+        <article class="cap-card is-active" tabindex="0" data-carousel-card data-initial="true" data-title="Recuerda lo importante">
+          <h3>Recuerda lo importante</h3>
+          <p>Guarda tus proyectos, preferencias y contexto para usarlos desde la siguiente charla sin que repitas nada.</p>
+          <p class="cap-card__eg">Conoce tu horario y tus pendientes de la semana desde el primer saludo.</p>
+        </article>
+
+        <article class="cap-card" tabindex="0" data-carousel-card data-title="Se anticipa a tiempo">
+          <h3>Se anticipa a tiempo</h3>
+          <p>Te escribe sola cuando algo requiere atención: recordatorios, avisos y seguimiento sin que le preguntes.</p>
+          <p class="cap-card__eg">Le cuentas que el miércoles tienes examen y media hora antes ya te avisó.</p>
+        </article>
+
+        <article class="cap-card" tabindex="0" data-carousel-card data-title="Organiza tu semana">
+          <h3>Organiza tu semana</h3>
+          <p>Acomoda horarios y pendientes en tu calendario, con color por materia y alertas cuando toca moverte.</p>
+          <p class="cap-card__eg">Siete materias y tus entregas, cada una en su bloque.</p>
+        </article>
+
+        <article class="cap-card" tabindex="0" data-carousel-card data-title="Te contesta el correo">
+          <h3>Te contesta el correo</h3>
+          <p>Revisa tu bandeja, separa lo urgente y deja listo cada borrador para que tú decidas antes de enviar.</p>
+          <p class="cap-card__eg">Resume los correos del día y prepara la respuesta en tu tono.</p>
+        </article>
+
+        <article class="cap-card" tabindex="0" data-carousel-card data-title="Te arma tus entregas">
+          <h3>Te arma tus entregas</h3>
+          <p>Convierte un tema en un documento en Word, PDF o Docs escrito a tu manera y con el formato pedido.</p>
+          <p class="cap-card__eg">Respeta fuente, interlineado y extensión desde el primer borrador.</p>
+        </article>
+      </div>
+
+      <button class="cap-arrow cap-arrow--next" type="button" data-carousel-next aria-label="Siguiente capacidad">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </button>
+
+      <div class="cap-dots" role="group" aria-label="Elegir capacidad" data-carousel-dots>
+        <button class="cap-dot" type="button" data-index="0" aria-label="Ir a Investiga y compara por ti" aria-current="false"><span aria-hidden="true"></span></button>
+        <button class="cap-dot" type="button" data-index="1" aria-label="Ir a Recuerda lo importante" aria-current="true"><span aria-hidden="true"></span></button>
+        <button class="cap-dot" type="button" data-index="2" aria-label="Ir a Se anticipa a tiempo" aria-current="false"><span aria-hidden="true"></span></button>
+        <button class="cap-dot" type="button" data-index="3" aria-label="Ir a Organiza tu semana" aria-current="false"><span aria-hidden="true"></span></button>
+        <button class="cap-dot" type="button" data-index="4" aria-label="Ir a Te contesta el correo" aria-current="false"><span aria-hidden="true"></span></button>
+        <button class="cap-dot" type="button" data-index="5" aria-label="Ir a Te arma tus entregas" aria-current="false"><span aria-hidden="true"></span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. PERSONALIDAD ÚNICA (ALICE ATARDECER + 3 TARJETAS LIQUID GLASS) -->
+  <section class="section persona-section theme-night" id="personalidad">
+    <picture class="persona-section__bg" aria-hidden="true">
+      <source type="image/avif" srcset="assets/alice-atardecer-768.avif 768w, assets/alice-atardecer-1280.avif 1280w, assets/alice-atardecer-1920.avif 1920w" sizes="100vw">
+      <source type="image/webp" srcset="assets/alice-atardecer-768.webp 768w, assets/alice-atardecer-1280.webp 1280w, assets/alice-atardecer-1920.webp 1920w" sizes="100vw">
+      <img src="assets/alice-atardecer-1280.webp" width="1920" height="1080" loading="lazy" decoding="async" alt="">
+    </picture>
+    <div class="persona-section__scrim" aria-hidden="true"></div>
+
+    <div class="wrap persona-layout">
+      <div class="persona-heading">
+        <h2 class="section__title">Cálida, directa<br>y <span class="accent-word">proactiva.</span></h2>
+      </div>
+
+      <figure class="persona-mobile-plate">
+        <picture>
+          <source type="image/avif" srcset="assets/alice-atardecer-768.avif 768w, assets/alice-atardecer-1280.avif 1280w" sizes="100vw">
+          <source type="image/webp" srcset="assets/alice-atardecer-768.webp 768w, assets/alice-atardecer-1280.webp 1280w" sizes="100vw">
+          <img src="assets/alice-atardecer-768.webp" width="1280" height="720" loading="lazy" decoding="async"
+               alt="Alice mirando el castillo flotante al atardecer con su lazo azul entre flores y libros.">
+        </picture>
+      </figure>
+
+      <div class="persona-cards">
+        <article class="glass-card glass-card--day">
+          <h3>Recuerda de verdad.</h3>
+          <p>Su memoria persiste entre conversaciones y no vuelve a cero al cerrar la ventana.</p>
+        </article>
+        <article class="glass-card glass-card--day">
+          <h3>Tiene su propio horario.</h3>
+          <p>Se despierta sola cuando hay un pendiente y actúa en el momento adecuado.</p>
+        </article>
+        <article class="glass-card glass-card--day">
+          <h3>Entiende cómo te sientes.</h3>
+          <p>Adapta su tono y sus respuestas según tu ritmo y tu estado de ánimo.</p>
         </article>
       </div>
     </div>
   </section>
 
-  <!-- 4. PERSONALIDAD ÚNICA (DÍA · PAPEL CÁLIDO) -->
-  <section class="section theme-day-warm" id="personalidad">
+  <!-- 5. CÓMO FUNCIONA (ALICE VENTANA + 3 TARJETAS LIQUID GLASS) -->
+  <section class="section how-section theme-night" id="como-funciona">
+    <picture class="how-section__bg" aria-hidden="true">
+      <source type="image/avif" srcset="assets/alice-ventana.avif">
+      <img src="assets/alice-ventana.webp" width="1400" height="769" loading="lazy" decoding="async" alt="">
+    </picture>
+    <div class="how-section__scrim" aria-hidden="true"></div>
+
     <div class="wrap">
-      <div class="persona-grid">
-        <figure class="persona-scene" data-reveal>
-          <picture>
-            <source type="image/avif" srcset="assets/alice-descanso-dia-768.avif 768w, assets/alice-descanso-dia-1280.avif 1280w" sizes="(max-width: 900px) 100vw, 54vw">
-            <source type="image/webp" srcset="assets/alice-descanso-dia-768.webp 768w, assets/alice-descanso-dia-1280.webp 1280w" sizes="(max-width: 900px) 100vw, 54vw">
-            <img src="assets/alice-descanso-dia-1280.webp" width="1280" height="720" loading="lazy" decoding="async"
-                 alt="Alice sentada en una cornisa de piedra con flores azules mirando el castillo flotante en calma.">
-          </picture>
-        </figure>
-
-        <div class="persona-copy" data-reveal>
-          <h2 class="section__title">Cálida, directa<br>y <span class="accent-word">proactiva.</span></h2>
-          <p class="section__lede">
-            Alice no finge ser humana ni lo necesita. Sabe tu nombre, tus asuntos y cómo viene tu semana, y responde con esa cercanía.
-          </p>
-          <ul class="traits">
-            <li>
-              <strong>Recuerda de verdad.</strong>
-              <span>Su memoria persiste entre conversaciones y no vuelve a cero al cerrar la ventana.</span>
-            </li>
-            <li>
-              <strong>Tiene su propio horario.</strong>
-              <span>Se despierta sola cuando hay un pendiente y actúa en el momento adecuado.</span>
-            </li>
-            <li>
-              <strong>Entiende cómo te sientes.</strong>
-              <span>Adapta su tono y sus respuestas según tu ritmo y tu estado de ánimo.</span>
-            </li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="expr-strip" role="list" aria-label="Cuatro expresiones del avatar de Alice">
-        <figure class="expr-card" role="listitem" data-reveal>
-          <picture>
-            <source type="image/avif" srcset="assets/expr-feliz.avif">
-            <img src="assets/expr-feliz.webp" width="320" height="320" loading="lazy" decoding="async" alt="Expresión feliz de Alice">
-          </picture>
-          <figcaption>Feliz</figcaption>
-        </figure>
-        <figure class="expr-card" role="listitem" data-reveal>
-          <picture>
-            <source type="image/avif" srcset="assets/expr-curiosa.avif">
-            <img src="assets/expr-curiosa.webp" width="320" height="320" loading="lazy" decoding="async" alt="Expresión curiosa de Alice">
-          </picture>
-          <figcaption>Curiosa</figcaption>
-        </figure>
-        <figure class="expr-card" role="listitem" data-reveal>
-          <picture>
-            <source type="image/avif" srcset="assets/expr-orgullosa.avif">
-            <img src="assets/expr-orgullosa.webp" width="320" height="320" loading="lazy" decoding="async" alt="Expresión orgullosa de Alice">
-          </picture>
-          <figcaption>Orgullosa</figcaption>
-        </figure>
-        <figure class="expr-card" role="listitem" data-reveal>
-          <picture>
-            <source type="image/avif" srcset="assets/expr-dormida.avif">
-            <img src="assets/expr-dormida.webp" width="320" height="320" loading="lazy" decoding="async" alt="Expresión dormida de Alice">
-          </picture>
-          <figcaption>Dormida</figcaption>
-        </figure>
-      </div>
-    </div>
-  </section>
-
-  <!-- 5. CÓMO FUNCIONA (DÍA · PAPEL) -->
-  <section class="section theme-day" id="como-funciona">
-    <div class="wrap">
-      <div class="section-head" data-reveal>
+      <div class="section-head">
         <h2 class="section__title">Tres pasos, y ya te <span class="accent-word">conoce.</span></h2>
       </div>
 
-      <ol class="steps">
-        <li data-reveal>
+      <ol class="steps steps--glass">
+        <li class="glass-card glass-card--night">
           <span class="steps__num">01</span>
           <h3>Pides invitación</h3>
           <p>Deja tu nombre y tu correo en el formulario. En cuanto hay lugar, recibes tu propia Alice.</p>
         </li>
-        <li data-reveal>
+        <li class="glass-card glass-card--night">
           <span class="steps__num">02</span>
           <h3>Le cuentas lo que importa</h3>
           <p>Escribe por texto o manda una nota de voz por WhatsApp. Empieza a recordar desde el primer mensaje.</p>
         </li>
-        <li data-reveal>
+        <li class="glass-card glass-card--night">
           <span class="steps__num">03</span>
           <h3>Se anticipa contigo</h3>
           <p>Te ayuda hoy, te avisa mañana y prepara lo que viene sin que tengas que pedirlo otra vez.</p>
@@ -416,7 +445,7 @@ p{margin:0}
     </div>
   </section>
 
-  <!-- 9. ACCESO (NOCHE · TINTA) -->
+  <!-- 9. ACCESO (NOCHE · TINTA — ÚNICA MENCIÓN DE BETA) -->
   <section class="section theme-night" id="acceso">
     <div class="wrap">
       <div class="section-head section-head--split" data-reveal>
@@ -429,7 +458,7 @@ p{margin:0}
       <div class="plans">
         <article class="plan plan--active" data-reveal>
           <div class="plan__head">
-            <h3>Beta de amigos</h3>
+            <h3>Acceso de amigos</h3>
             <p class="plan__figure">Gratis</p>
           </div>
           <ul class="plan__list">
@@ -447,7 +476,7 @@ p{margin:0}
             <p class="plan__figure">50 M <span class="plan__unit">tokens al mes</span></p>
           </div>
           <ul class="plan__list">
-            <li>Disponible cuando abra la beta</li>
+            <li>Disponible en la apertura general</li>
             <li>Cuota mensual de 50 M de tokens</li>
             <li>Sin precios publicados por ahora</li>
           </ul>
@@ -487,7 +516,7 @@ p{margin:0}
             <span>¿Es gratis?</span>
             <svg class="faq__plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
           </summary>
-          <p>La beta es gratis, por invitación. Después habrá una cuota mensual de 50 millones de tokens.</p>
+          <p>El acceso por invitación es gratis. Después habrá una cuota mensual de 50 millones de tokens.</p>
         </details>
         <details data-reveal>
           <summary>
@@ -541,7 +570,7 @@ p{margin:0}
 <footer class="foot theme-night">
   <div class="wrap foot__inner">
     <a class="brand" href="#top" aria-label="Alice, volver arriba">ALICE<span class="brand__dot">.</span></a>
-    <p class="foot__note">Un proyecto personal. Beta privada; las capacidades están en evolución.</p>
+    <p class="foot__note">Un proyecto personal. Las capacidades siguen en evolución.</p>
   </div>
 </footer>
 

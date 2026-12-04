@@ -44,11 +44,11 @@
     });
   }
 
-  /* 3. Nav adaptativo (hero -> papel día -> tinta noche) y cross-fade del castillo */
+  /* 3. Nav adaptativo (hero -> papel día en #como-es -> tinta noche desde #capacidades) y cross-fade */
   var nav = document.getElementById('nav');
   var hero = document.querySelector('.hero');
   var dusk = document.querySelector('[data-dusk]');
-  var firstNight = document.getElementById('aprende');
+  var firstNight = document.getElementById('capacidades');
   var ticking = false;
 
   function updateScroll() {
@@ -84,7 +84,100 @@
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', onScroll, { passive: true });
 
-  /* 4. Pausar deriva de nubes cuando el hero sale de vista o la pestaña se oculta */
+  /* 4. Carrusel nativo de "Lo que hace" (scroll-snap, teclado, sin autoplay, sin blur al moverse) */
+  var carousel = document.querySelector('[data-carousel]');
+  if (carousel) {
+    var track = carousel.querySelector('[data-carousel-track]');
+    var cards = Array.prototype.slice.call(carousel.querySelectorAll('[data-carousel-card]'));
+    var dots = Array.prototype.slice.call(carousel.querySelectorAll('[data-carousel-dots] button'));
+    var prevBtn = carousel.querySelector('[data-carousel-prev]');
+    var nextBtn = carousel.querySelector('[data-carousel-next]');
+    var activeIndex = Math.max(cards.findIndex(function (c) { return c.hasAttribute('data-initial'); }), 0);
+    var scrollEndTimer = 0;
+
+    function setActive(idx) {
+      activeIndex = idx;
+      cards.forEach(function (card, i) {
+        card.classList.toggle('is-active', i === idx);
+      });
+      dots.forEach(function (dot, i) {
+        dot.setAttribute('aria-current', i === idx ? 'true' : 'false');
+      });
+    }
+
+    function scrollToCard(idx, instant) {
+      var target = (idx + cards.length) % cards.length;
+      setActive(target);
+      var card = cards[target];
+      if (!card || !track) return;
+      var behavior = (instant || reduceQ.matches) ? 'auto' : 'smooth';
+      var left = card.offsetLeft - (track.clientWidth - card.clientWidth) / 2;
+      track.scrollTo({ left: Math.max(left, 0), behavior: behavior });
+    }
+
+    function nearestIndex() {
+      var center = track.scrollLeft + track.clientWidth / 2;
+      var best = activeIndex;
+      var bestDist = Infinity;
+      cards.forEach(function (card, i) {
+        var cCenter = card.offsetLeft + card.clientWidth / 2;
+        var dist = Math.abs(cCenter - center);
+        if (dist < bestDist) {
+          bestDist = dist;
+          best = i;
+        }
+      });
+      return best;
+    }
+
+    if (track && cards.length) {
+      /* Posiciona la tarjeta central inicial sin mover el scroll vertical de la página */
+      scrollToCard(activeIndex, true);
+      window.addEventListener('resize', function () { scrollToCard(activeIndex, true); }, { passive: true });
+
+      track.addEventListener('scroll', function () {
+        track.classList.add('is-scrolling');
+        clearTimeout(scrollEndTimer);
+        var idx = nearestIndex();
+        if (idx !== activeIndex) setActive(idx);
+        scrollEndTimer = setTimeout(function () {
+          track.classList.remove('is-scrolling');
+        }, 160);
+      }, { passive: true });
+
+      cards.forEach(function (card, i) {
+        card.addEventListener('click', function () {
+          if (i !== activeIndex) scrollToCard(i, false);
+        });
+        card.addEventListener('focus', function () {
+          if (i !== activeIndex) scrollToCard(i, false);
+        });
+      });
+
+      dots.forEach(function (dot, i) {
+        dot.addEventListener('click', function () { scrollToCard(i, false); });
+      });
+
+      if (prevBtn) prevBtn.addEventListener('click', function () { scrollToCard(activeIndex - 1, false); });
+      if (nextBtn) nextBtn.addEventListener('click', function () { scrollToCard(activeIndex + 1, false); });
+
+      carousel.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          var prev = (activeIndex - 1 + cards.length) % cards.length;
+          scrollToCard(prev, false);
+          cards[prev].focus({ preventScroll: true });
+        } else if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          var next = (activeIndex + 1) % cards.length;
+          scrollToCard(next, false);
+          cards[next].focus({ preventScroll: true });
+        }
+      });
+    }
+  }
+
+  /* 5. Pausar deriva de nubes cuando el hero sale de vista o la pestaña se oculta */
   if (hero && 'IntersectionObserver' in window) {
     new IntersectionObserver(function (entries) {
       root.classList.toggle('hero-away', !entries[0].isIntersecting);
@@ -94,7 +187,7 @@
     root.classList.toggle('page-hidden', document.hidden);
   });
 
-  /* 5. Entrada sutil (opacity + translateY 12px, escalonado de 60 ms) */
+  /* 6. Entrada sutil (opacity + translateY 12px, escalonado de 60 ms) */
   var revealNodes = document.querySelectorAll('[data-reveal]');
   if (revealNodes.length && 'IntersectionObserver' in window && !reduceQ.matches) {
     var revealed = 0;
