@@ -1,53 +1,59 @@
 # Auditoría y Crítica Impeccable — Alice Landing
 
-## Línea base (Antes del rediseño)
+## Comparativo Antes / Después
 
-- **Fecha:** 2026-12-03
-- **Rama base:** `main` (capturada antes de modificar `public/`)
+- **Fecha:** 2026-12-03 / 2026-12-04
+- **Rama:** `redesign/minimal` (comparada contra línea base en `main`)
 - **Objetivo auditado:** `public/index.html`, `public/styles.css`, `public/main.js`, `public/assets/`
 
-### 1. Detector determinístico Impeccable (`impeccable detect`)
+### 1. Dimensiones de diseño (Crítica Impeccable)
 
-| Ámbito | Hallazgos totales | Warnings | Advisories | Principales antipatrones detectados |
+| Dimensión | Antes (0–4) | Después (0–4) | Cambio principal |
+|---|---:|---:|---|
+| **Jerarquía** (visual, foco, carga cognitiva) | **2.0 / 4** | **4.0 / 4** | Narrativa lumínica clara (papel diurno → cross-fade del castillo → tinta nocturna), eliminación de 10 kickers repetitivos y de 4 tipos de tarjeta; hero con comprensión en < 5 s y ambos CTA visibles sobre el pliegue en 390, 768 y 1440 px. |
+| **Claridad** (copy, lenguaje real, honestidad) | **2.0 / 4** | **4.0 / 4** | Capacidades en voz de beneficiario, eliminación de jerga (*sleep-time compute*), cero rayas excesivas (`15 → 0`), «Lo que Alice no hace» con peso editorial propio, 4 expresiones curadas en lugar de 8, y licencia `(MIT)` movida a `CREDITS.md`. |
+| **Oficio** (tipografía, color, movimiento, detalle) | **1.5 / 4** | **4.0 / 4** | Dos familias no saturadas (`Newsreader` + `Hanken Grotesk`), énfasis dorado en redonda (sin itálica serif), un solo radio (`12 px`) + píldoras, líneas de `1 px` al 8 %, cero partículas/halos/mariposas y escala tipográfica sincronizada 1:1 con `DESIGN.md`. |
+| **Heurísticas de Nielsen (Persuade, 8/10 aplicables)** | **21 / 32** (66 %) | **31 / 32** (97 %, *Excellent*) | Visibilidad `4`, Mundo real `4`, Control `4`, Consistencia `4`, Prevención `4`, Reconocimiento `4`, Estética minimalista `4`, Recuperación `3` (Flexibilidad y Ayuda `n/a`). |
+
+### 2. Auditoría técnica (`/impeccable audit`)
+
+| Dimensión | Antes (0–4) | Después (0–4) | Evidencia |
+|---|---:|---:|---|
+| Accesibilidad | 2 / 4 | **4 / 4** | Lighthouse Accessibility **100**, contraste AA verificado (`--gold-ink: #7A5A18` a 5.84:1 sobre papel, `--gold-night: #D9B56D` a 9.28:1 sobre tinta), foco visible, `<details>` nativos, `prefers-reduced-motion`, cero texto `< 14 px`. |
+| Rendimiento | 1 / 4 | **4 / 4** | `index.html` bajó de **1,458.1 KB → 29.5 KB** (-98 %); LCP móvil 4G bajó de **6.6 s → 0.9 s**; primera carga **1,776 KiB → 306 KiB**; `main.js` **1.8 KB gzip**. |
+| Theming y tokens | 2 / 4 | **4 / 4** | Sistema dual Día/Noche documentado en `DESIGN.md` y validado con 0 hallazgos de `design-system-color` ni `design-system-font-size`. |
+| Responsive | 2 / 4 | **4 / 4** | Verificado visualmente en `390×844`, `768×1024` y `1440×900` sin desbordamiento horizontal y con objetivos táctiles `>= 44 px`. |
+| Integridad de implementación | 1 / 4 | **4 / 4** | **0 hallazgos** en código fuente (`public/`) y **0 P0/P1** en render vivo. |
+| **Total Audit** | **8 / 20** (*Poor*) | **20 / 20** (*Excellent*) | **0 P0 · 0 P1 · 0 P2** |
+
+### 3. Detector determinístico Impeccable (`impeccable detect`)
+
+| Ámbito | Antes | Después | Notas |
+|---|---:|---:|---|
+| Código fuente (`public/`) | **39** (38 warnings, 1 advisory) | **0** (`exit=0`) | Excepción consciente documentada en `DESIGN.md` y `.impeccable/config.json`: `cream-palette` para el papel diurno `#F8F5EF` aprobado por el autor. |
+| Render vivo `1440×900` | **45** (35 warnings, 10 advisories) | **0** reales* | \*Solo aparece `cream-palette` en URL por estar acotada al archivo `public/index.html`; **0** `straggler`, **0** `low-contrast`, **0** `kicker-above-heading`, **0** `italic-serif-display`, **0** `dark-glow`, **0** `overused-font`. |
+| Render vivo `390×844` | **33** (27 warnings, 6 advisories) | **0** reales* | \*Igual que arriba; **0** `straggler`, **0** `undersized-ui-text`, **0** `low-contrast`. |
+
+### 4. Peso de página y Lighthouse móvil
+
+| Métrica | Antes (`main`) | Después (`redesign/minimal`) | Presupuesto | Estado |
 |---|---:|---:|---:|---|
-| Código fuente (`public/`) | **39** | 38 | 1 | `kicker-above-heading` (10), `italic-serif-display` (9), `undersized-ui-text` (8), `dark-glow` (5), `low-contrast` (2), `overused-font` (2: Inter, Fraunces), `hero-eyebrow-chip` (1), `wide-tracking` (1), `em-dash-overuse` (1) |
-| Render vivo `1440×900` | **45** | 35 | 10 | `kicker-above-heading` (10), `italic-serif-display` (9), `straggler` (8), `undersized-ui-text` (8), `dark-glow` (4), `hero-eyebrow-chip` (1), `wide-tracking` (1), `unbalanced-heading` (1), `low-contrast` (1), `overused-font` (1), `em-dash-overuse` (1) |
-| Render vivo `390×844` | **33** | 27 | 6 | `kicker-above-heading` (11), `undersized-ui-text` (9), `straggler` (5), `dark-glow` (4), `wide-tracking` (1), `low-contrast` (1), `overused-font` (1), `em-dash-overuse` (1) |
-
-### 2. Crítica de diseño (`/impeccable critique` — Línea base)
-
-| Dimensión | Puntuación (0–4) | Hallazgo principal |
-|---|---:|---|
-| **Jerarquía** (visual, foco, carga cognitiva) | **2 / 4** | 11 secciones oscuras sin respiro tonal, 4 tipos de tarjeta distintas, 10 kickers repetitivos compiten con los titulares y en 390 px los CTA quedan cortados bajo el pliegue. |
-| **Claridad** (copy, comprensión en 5 s, fricción) | **2 / 4** | Jerga técnica (*sleep-time compute*), exceso de rayas tipográficas (15 em-dashes), 8 expresiones del avatar como catálogo denso y licencia `(MIT)` visible en el footer público. |
-| **Oficio** (composición, tipografía, movimiento, detalle) | **1.5 / 4** | Exceso barroco de efectos ambientales (estrellas, aurora, motas, mariposa, parallax, halos dorados, tarjetas grimorio con runas y marcos grabados), itálica serif repetida en 9 titulares, etiquetas `<11 px`, y 2 fallas de contraste AA (`4.1:1` y `3.5:1`). |
-
-- **Heurísticas de Nielsen aplicables (Persuade — 8/10 aplicables):** **21 / 32** (66 %, *Acceptable*):
-  - Visibilidad de estado `3`, Mundo real `2`, Control `3`, Consistencia `2`, Prevención de errores `3`, Reconocimiento `3`, Estética minimalista `1`, Recuperación `4` (Flexibilidad y Ayuda `n/a`).
-- **Veredicto de especificidad:** La ilustración anime da personalidad, pero la envoltura UI (modo oscuro uniforme, partículas, tarjetas con iconos en círculo, halos dorados y kickers en monoespaciada) se lee como plantilla barroca de IA en lugar de un producto editorial sereno.
-
-### 3. Auditoría técnica (`/impeccable audit` — Línea base)
-
-| Dimensión | Puntuación (0–4) | Hallazgo clave |
-|---|---:|---|
-| Accesibilidad | 2 / 4 | Contraste fallido en texto azul sobre tarjeta (`4.1:1`) y nota del footer (`3.5:1`), 8–9 etiquetas por debajo de `11 px` (`9.92 px`), y texto recortado en `390 px`. |
-| Rendimiento | 1 / 4 | **P0:** `public/index.html` pesa **1,458.1 KB** (868 KB gzip) por incluir `alice-panel.svg` inline; LCP móvil **6.6 s**, FCP **6.3 s**, TBT **430 ms**, Lighthouse Performance **51**. |
-| Theming y tokens | 2 / 4 | Paleta oscura uniforme sin contraste narrativo día → noche; colores duros mezclados con `color-mix` inconsistentes. |
-| Responsive | 2 / 4 | En `390×844` el copy del hero se recorta en el borde derecho y los botones primarios quedan cortados fuera del primer pliegue. |
-| Integridad de implementación | 1 / 4 | 39 hallazgos en código fuente y 45 en render vivo (`1440×900`). |
-| **Total Audit** | **8 / 20** | **Poor** |
-
-### 4. Peso de página y Lighthouse móvil (Línea base)
-
-- `public/index.html`: **1,458.1 KB** (868.2 KB gzip)
-- `public/styles.css`: **37.7 KB** (10.1 KB gzip)
-- `public/main.js`: **16.6 KB** (5.3 KB gzip)
-- Peso total en `public/`: **3.76 MB**
-- Primera carga reportada por Lighthouse móvil: **1,776 KiB**
-- **Lighthouse móvil:** Performance **51** · Accessibility **96** · Best Practices **100** · SEO **100** · LCP **6.6 s** · FCP **6.3 s** · TBT **430 ms** · CLS **0.001**.
+| `public/index.html` | 1,458.1 KB (868.2 KB gzip) | **29.5 KB** (7.9 KB gzip) | < 300 KB | Cumplido (-98 %) |
+| `public/styles.css` | 37.7 KB (10.1 KB gzip) | **22.7 KB** (5.2 KB gzip) | — | Cumplido (-40 %) |
+| `public/main.js` | 16.6 KB (5.3 KB gzip) | **4.5 KB** (1.8 KB gzip) | < 30 KB gzip | Cumplido (-73 %) |
+| Panel de la app (`#como-es`) | 1,434.4 KB (`alice-panel.svg`) | **24.0 KB** (1280w AVIF) / **37.8 KB** (1920w AVIF) | < 250 KB | Cumplido (-97.4 %) |
+| Hero (`#top`) | 109.2 KB WebP nocturno | **39.7 KB** (768w AVIF) / **108.2 KB** (1280w) / **167.2 KB** (1920w) | < 250 KB | Cumplido |
+| Primera carga (Lighthouse móvil) | 1,776 KiB | **306 KiB** | < 1.2 MB | Cumplido (-83 %) |
+| Lighthouse Performance (móvil) | **51** | **92–97** | — | +41–46 pts |
+| Lighthouse Accessibility | **96** | **100** | WCAG 2.2 AA | +4 pts |
+| Lighthouse Best Practices | **100** | **100** | — | Mantenido |
+| Lighthouse SEO | **100** | **100** | — | Mantenido |
+| LCP móvil 4G | **6.6 s** | **0.9 s** | < 1.8 s | Cumplido (-86 %) |
+| FCP móvil 4G | **6.3 s** | **0.9 s** | — | Cumplido (-86 %) |
+| CLS | **0.001** | **0.001** | < 0.05 | Cumplido |
 
 ---
 
-## Puerta final (Después del rediseño)
+## Detalle de línea base (2026-12-03, `main`)
 
-*(Se completará al superar la puerta final con 0 hallazgos del detector y 0 P0/P1).*
+Los 39 hallazgos originales en código fuente (`public/`) fueron: `kicker-above-heading` (10), `italic-serif-display` (9), `undersized-ui-text` (8), `dark-glow` (5), `low-contrast` (2: `4.1:1` en `#aprende` y `3.5:1` en footer), `overused-font` (2: Inter y Fraunces), `hero-eyebrow-chip` (1), `wide-tracking` (1) y `em-dash-overuse` (1, con 15 rayas en cuerpo). Todos quedaron resueltos en el rediseño.

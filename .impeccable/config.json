@@ -5,5 +5,20 @@
       "maxFindings": 5,
       "maxChars": 8000
     }
+  },
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "public/index.html"
+        ],
+        "createdAt": "2026-12-04T05:50:39.894Z",
+        "reason": "user confirmed: paper light surface #F8F5EF and #F1ECE2 explicitly approved for editorial daylight narrative"
+      }
+    ]
   }
 }

@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-04T05:57:00.000Z",
+  "title": "Design System: Alice Landing",
+  "extensions": {
+    "colorMeta": {
+      "paper": { "role": "neutral", "displayName": "Papel diurno", "canonical": "#F8F5EF", "tonalRamp": ["#2D2922", "#514B40", "#777063", "#9D9689", "#C2BCB0", "#DFD9CE", "#F1ECE2", "#F8F5EF"] },
+      "ink": { "role": "neutral", "displayName": "Tinta profunda", "canonical": "#0E1626", "tonalRamp": ["#070B14", "#0E1626", "#162138", "#243352", "#3A4E73", "#64799E", "#99AAC6", "#D8E0EE"] },
+      "gold-night": { "role": "primary", "displayName": "Dorado nocturno", "canonical": "#D9B56D", "tonalRamp": ["#3D2D0D", "#5E4514", "#7A5A18", "#966F24", "#B89042", "#D9B56D", "#E5C684", "#F4E4BE"] },
+      "gold-ink": { "role": "primary", "displayName": "Dorado de tinta diurno", "canonical": "#7A5A18", "tonalRamp": ["#3D2D0D", "#5E4514", "#7A5A18", "#966F24", "#B89042", "#D9B56D", "#E5C684", "#F4E4BE"] },
+      "blue-night": { "role": "secondary", "displayName": "Azul nocturno", "canonical": "#6E8BB8", "tonalRamp": ["#19263A", "#283D5C", "#3A547D", "#52709E", "#6E8BB8", "#91AAD0", "#B9CBE5", "#E2EAF6"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Titular H1 del hero únicamente." },
+      "headline": { "displayName": "Headline", "purpose": "Titulares H2 de cada una de las 11 secciones." },
+      "title": { "displayName": "Title", "purpose": "Encabezados H3 de índices editoriales y tarjetas de acceso." },
+      "body": { "displayName": "Body", "purpose": "Párrafos principales con medida máxima de 62ch." },
+      "label": { "displayName": "Label", "purpose": "Píldora beta, navegación y pies de imagen (>= 14px)." }
+    },
+    "shadows": [],
+    "motion": [
+      { "name": "ease-editorial", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Transiciones de estado y entradas progresivas (460ms, stagger 60ms)." },
+      { "name": "cloud-drift", "value": "52s ease-in-out infinite alternate", "purpose": "Único movimiento ambiental permitido en la franja superior del hero." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "620px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "900px" },
+      { "name": "xl", "value": "960px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "CTA primario en dorado nocturno hacia el formulario de invitación.",
+      "html": "<a class=\"ds-btn-gold\" href=\"#invitacion\">Pide invitación</a>",
+      "css": ".ds-btn-gold { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 50px; padding: 14px 28px; border-radius: 999px; background: #D9B56D; color: #0E1626; font-family: 'Hanken Grotesk', sans-serif; font-size: 1rem; font-weight: 600; text-decoration: none; transition: background-color 220ms cubic-bezier(0.16, 1, 0.3, 1), transform 220ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn-gold:hover { background: #E5C684; transform: translateY(-1px); } .ds-btn-gold:focus-visible { outline: 2px solid #D9B56D; outline-offset: 3px; }"
+    },
+    {
+      "name": "Ghost Night Button",
+      "kind": "button",
+      "refersTo": "button-ghost-night",
+      "description": "Acción secundaria sobria sobre superficies de tinta nocturna.",
+      "html": "<a class=\"ds-btn-ghost\" href=\"#invitacion\">Únete a la lista</a>",
+      "css": ".ds-btn-ghost { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 10px 22px; border-radius: 999px; border: 1px solid rgba(244, 235, 221, 0.22); background: transparent; color: #F4EBDD; font-family: 'Hanken Grotesk', sans-serif; font-size: 0.9375rem; font-weight: 600; text-decoration: none; transition: border-color 220ms, color 220ms; } .ds-btn-ghost:hover { border-color: #D9B56D; color: #D9B56D; } .ds-btn-ghost:focus-visible { outline: 2px solid #D9B56D; outline-offset: 3px; }"
+    },
+    {
+      "name": "Beta Pill",
+      "kind": "chip",
+      "refersTo": "pill-beta",
+      "description": "Píldora de estado de marca en el hero sin punto pulsante.",
+      "html": "<span class=\"ds-pill\">Beta privada · por invitación</span>",
+      "css": ".ds-pill { display: inline-flex; align-items: center; min-height: 32px; padding: 4px 14px; border-radius: 999px; border: 1px solid rgba(244, 235, 221, 0.28); background: rgba(14, 22, 38, 0.56); color: #F4EBDD; font-family: 'Hanken Grotesk', sans-serif; font-size: 0.875rem; font-weight: 500; }"
+    },
+    {
+      "name": "Adaptive Header Nav",
+      "kind": "nav",
+      "description": "Barra fija que cambia de tono entre hero, papel diurno y tinta nocturna.",
+      "html": "<header class=\"ds-nav\"><a class=\"ds-brand\" href=\"#top\">ALICE<span>.</span></a><nav class=\"ds-links\"><a href=\"#capacidades\">Lo que hace</a><a href=\"#aprende\">Cómo aprende</a><a href=\"#privacidad\">Privacidad</a></nav></header>",
+      "css": ".ds-nav { display: flex; align-items: center; justify-content: space-between; height: 72px; padding: 0 32px; background: #F8F5EF; color: #0E1626; border-bottom: 1px solid rgba(14, 22, 38, 0.08); font-family: 'Hanken Grotesk', sans-serif; } .ds-brand { font-family: 'Newsreader', serif; font-size: 1.375rem; font-weight: 600; letter-spacing: 0.04em; color: inherit; text-decoration: none; } .ds-brand span { color: #7A5A18; } .ds-links { display: flex; gap: 24px; } .ds-links a { font-size: 0.9375rem; font-weight: 500; color: inherit; text-decoration: none; } .ds-links a:hover { text-decoration: underline; text-underline-offset: 0.22em; }"
+    },
+    {
+      "name": "Access Plan Card",
+      "kind": "card",
+      "refersTo": "plan-card",
+      "description": "Tarjeta sobria de acceso con radio único 12px y borde fino de 1px.",
+      "html": "<article class=\"ds-plan\"><h3>Beta de amigos</h3><p class=\"ds-fig\">Gratis</p><p class=\"ds-sub\">Tu propia Alice dedicada y sandbox privado 24/7.</p></article>",
+      "css": ".ds-plan { padding: 36px 32px; border-radius: 12px; border: 1px solid rgba(217, 181, 109, 0.45); background: #162138; color: #F4EBDD; font-family: 'Hanken Grotesk', sans-serif; } .ds-plan h3 { margin: 0; font-size: 1rem; font-weight: 600; color: #B6C0D2; } .ds-fig { margin: 12px 0 16px; font-family: 'Newsreader', serif; font-size: 3rem; font-weight: 500; line-height: 1.05; } .ds-sub { margin: 0; color: #B6C0D2; font-size: 0.96875rem; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Editorial de luz: del papel diurno a la tinta nocturna",
+    "overview": "Alice se diseña con calma editorial para que la ilustración anime original lleve todo el color mientras la interfaz se mantiene en papel, tinta y un solo dorado. La página abre a plena luz del día, cruza el umbral mediante un cross-fade real del mismo castillo flotante del día a la noche, y se vuelve íntima en tinta nocturna donde se habla de aprendizaje continuo, privacidad, límites y acceso.",
+    "keyCharacteristics": [
+      "Narrativa lumínica continua: papel diurno -> transición real del castillo (mismo encuadre) -> tinta nocturna.",
+      "El arte anime aporta todo el cromatismo; la interfaz opera en neutros cálidos/fríos y un único dorado funcional.",
+      "Dos familias tipográficas sin monoespaciada decorativa ni itálicas serif en titulares.",
+      "Bordes finos de 1 px al 8 % de tinta en lugar de tarjetas pesadas o sombras difusas.",
+      "Honestidad visible: la sección Lo que Alice no hace recibe jerarquía editorial plena."
+    ],
+    "rules": [
+      { "name": "The One Accent Rule", "body": "El dorado cumple un único papel: subrayar la palabra clave de cada titular y señalar el CTA primario hacia la invitación.", "section": "colors" },
+      { "name": "The Paper Daylight Exception", "body": "El fondo papel #F8F5EF (y su alterna #F1ECE2) es una decisión consciente aprobada para contraponer el día editorial a la tinta nocturna #0E1626.", "section": "colors" },
+      { "name": "The Upright Emphasis Rule", "body": "La palabra acentuada del titular se resuelve con color dorado en Newsreader redonda, sin itálica serif.", "section": "typography" },
+      { "name": "The No-Kicker Rule", "body": "Ninguna sección lleva eyebrow o kicker en mayúsculas rastreadas sobre el titular.", "section": "typography" },
+      { "name": "The Hairline Separation Rule", "body": "Toda división interna entre elementos editoriales usa un borde superior de 1px al 8% de tinta.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do conservar la narrativa lumínica día (#F8F5EF) -> transición de castillo -> noche (#0E1626).",
+      "Do usar --gold-ink (#7A5A18) para cualquier texto dorado sobre papel claro y --gold-night (#D9B56D) sobre tinta nocturna.",
+      "Do limitar el movimiento a entradas progresivas (opacity + translateY 12px, 460ms, stagger 60ms), el cross-fade del castillo y la única deriva lenta de nubes (52s) en el hero.",
+      "Do mantener un máximo de 4 expresiones del avatar y servir todas las ilustraciones en AVIF + WebP responsivos."
+    ],
+    "donts": [
+      "Don't agregar kickers/eyebrows sobre titulares, itálicas serif en h1/h2, texto con degradado ni fuente monoespaciada decorativa.",
+      "Don't usar tarjetas con iconos en círculo, listas con palomitas (checks), glassmorphism decorativo, halos con box-shadow de desplazamiento cero ni puntos pulsantes.",
+      "Don't regenerar a Alice, mencionar proveedores de modelos/precios/licencias en el sitio público ni eliminar los id de ancla existentes."
+    ]
+  }
+}
