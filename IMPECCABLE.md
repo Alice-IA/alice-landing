@@ -19,11 +19,11 @@
 
 | Dimensión | Línea base | Final | Evidencia |
 |---|---:|---:|---|
-| Accesibilidad | 2 / 4 | **4 / 4** | Lighthouse Accessibility **100**; contraste AA verificado sobre el render compuesto en todas las superficies de vidrio (`#0E1626` sobre `--glass-tint` cálido en `#personalidad`, `#F4EBDD` sobre `--glass-tint-dark` en `#top`, `#capacidades` y `#como-funciona`); navegación por teclado en nav, carrusel (`ArrowLeft`/`ArrowRight` + foco por tarjeta, sin autoplay) y `<details>`; `prefers-reduced-motion` desactiva nubes, escalado del carrusel y cross-fade. |
-| Rendimiento | 1 / 4 | **4 / 4** | `index.html` bajó de **1,458.1 KB → 33.0 KB** (-97.7 %); LCP móvil 4G **6.6 s → 0.9 s**; primera carga **1,776 KiB → 323 KiB**; `main.js` **2.6 KB gzip**; `backdrop-filter` limitado a un máximo de 3 tarjetas por viewport y desactivado durante el desplazamiento del carrusel. |
-| Theming y tokens | 2 / 4 | **4 / 4** | Tokens de papel, tinta y receta única `--glass-*` documentados en `DESIGN.md` con 0 hallazgos de `design-system-color` ni `design-system-font-size`. |
-| Responsive | 2 / 4 | **4 / 4** | Verificado visualmente en `390×844`, `768×1024` y `1440×900` en las 4 secciones modificadas: en `#personalidad`, la cara y el lazo de Alice en `alice-atardecer` quedan 100 % visibles y sin tapar en los tres anchos. |
-| Integridad de implementación | 1 / 4 | **4 / 4** | **0 hallazgos** en código fuente (`public/`) y **0 P0/P1** en render vivo. |
+| Accesibilidad | 2 / 4 | **4 / 4** | Lighthouse Accessibility **100**; contraste AA verificado sobre el render compuesto en todas las superficies de vidrio (`#0E1626` sobre `--glass-tint` cálido en `#personalidad`, `#F4EBDD` sobre `--glass-tint-dark` en `#top`, `#capacidades` y `#como-funciona`), nav transparente sobre imágenes y tarjetas de `#aprende`/`#acceso`; navegación por teclado en nav, carrusel (`ArrowLeft`/`ArrowRight` + foco por tarjeta, sin autoplay) y `<details>`; `prefers-reduced-motion` desactiva nubes, escalado del carrusel y entradas animadas. |
+| Rendimiento | 1 / 4 | **4 / 4** | `index.html` bajó de **1,458.1 KB → 33.9 KB** (-97.7 %); LCP móvil 4G **6.6 s → 0.9 s**; primera carga **1,776 KiB → 324 KiB**; `main.js` **2.6 KB gzip**; `backdrop-filter` limitado a un máximo de 3 tarjetas por viewport y desactivado durante el desplazamiento del carrusel. |
+| Theming y tokens | 2 / 4 | **4 / 4** | Tokens de papel, tinta y receta única `--glass-*` documentados en `DESIGN.md` con 0 hallazgos de `design-system-color`, `design-system-font-size` ni `design-system-radius`. |
+| Responsive | 2 / 4 | **4 / 4** | Verificado visualmente en `390×844`, `768×1024` y `1440×900`: nav transparente sobre hero e imágenes, `#aprende` en grilla `4 / 2 / 1` columnas, `#acceso` con castillos flotantes nocturnos y `#personalidad` con la cara y el lazo de Alice 100 % visibles. |
+| Integridad de implementación | 1 / 4 | **4 / 4** | **0 hallazgos** en código fuente (`public/`) y **0 hallazgos** en render vivo (`1440×900` y `390×844`). |
 | **Total Audit** | **8 / 20** (*Poor*) | **20 / 20** (*Excellent*) | **0 P0 · 0 P1 · 0 P2** |
 
 ### 3. Detector determinístico Impeccable (`impeccable detect`)
@@ -31,22 +31,23 @@
 | Ámbito | Antes (`main`) | Después (`redesign/minimal`) | Notas |
 |---|---:|---:|---|
 | Código fuente (`public/`) | **39** (38 warnings, 1 advisory) | **0** (`exit=0`) | Excepciones de marca documentadas en `DESIGN.md`: papel `#F8F5EF` (`cream-palette` en `.impeccable/config.json`) y receta acotada de **liquid glass** (`--glass-*`) aprobada por Jesús. |
-| Render vivo `1440×900` | **45** (35 warnings, 10 advisories) | **0** reales* | \*Solo aparece `cream-palette` en URL porque el ignore está acotado a `public/index.html`; **0** hallazgos de vidrio, contraste, tipografía ni huérfanas. |
-| Render vivo `390×844` | **33** (27 warnings, 6 advisories) | **0** reales* | \*Igual que arriba; **0** `straggler`, **0** `low-contrast`, **0** `undersized-ui-text`. |
+| Render vivo `1440×900` | **45** (35 warnings, 10 advisories) | **0** (`exit=0`) | **0** errores JS, **0** contraste, **0** tipografía, **0** huérfanas. |
+| Render vivo `390×844` | **33** (27 warnings, 6 advisories) | **0** (`exit=0`) | **0** `straggler`, **0** `low-contrast`, **0** `undersized-ui-text`. |
 
 ### 4. Peso de página y Lighthouse móvil
 
 | Métrica | Antes (`main`) | Después (`redesign/minimal`) | Presupuesto | Estado |
 |---|---:|---:|---:|---|
-| `public/index.html` | 1,458.1 KB (868.2 KB gzip) | **33.0 KB** (8.4 KB gzip) | < 300 KB | Cumplido (-97.7 %) |
-| `public/styles.css` | 37.7 KB (10.1 KB gzip) | **29.9 KB** (6.5 KB gzip) | — | Cumplido (-21 %) |
-| `public/main.js` | 16.6 KB (5.3 KB gzip) | **8.1 KB** (2.6 KB gzip) | < 30 KB gzip | Cumplido (-51 %) |
+| `public/index.html` | 1,458.1 KB (868.2 KB gzip) | **33.9 KB** (8.7 KB gzip) | < 300 KB | Cumplido (-97.7 %) |
+| `public/styles.css` | 37.7 KB (10.1 KB gzip) | **33.4 KB** (7.2 KB gzip) | — | Cumplido (-11 %) |
+| `public/main.js` | 16.6 KB (5.3 KB gzip) | **8.0 KB** (2.6 KB gzip) | < 30 KB gzip | Cumplido (-52 %) |
 | Panel (`#como-es`) | 1,434.4 KB SVG inline | **24.0 KB** (1280w AVIF) / **37.8 KB** (1920w AVIF) | < 250 KB | Cumplido (-97.4 %) |
 | Hero (`#top`) | 109.2 KB WebP nocturno | **39.7 KB** (768w AVIF) / **108.2 KB** (1280w) / **167.2 KB** (1920w) | < 250 KB | Cumplido |
 | Atardecer (`#personalidad`) | — (2.6 MB PNG crudo) | **39.3 KB** (768w AVIF) / **83.3 KB** (1280w) / **127.9 KB** (1920w) | < 300 KB | Cumplido |
 | Ventana (`#como-funciona`) | 106.2 KB WebP | **65.1 KB** AVIF / **106.2 KB** WebP (al 22–24 % opacidad) | — | Cumplido |
-| Primera carga (Lighthouse móvil) | 1,776 KiB | **323 KiB** | < 1.2 MB | Cumplido (-82 %) |
-| Lighthouse Performance (móvil) | **51** | **92** | — | +41 pts |
+| Castillos (`#acceso`) | 182.0 KB WebP | **107.7 KB** AVIF / **182.0 KB** WebP | < 250 KB | Cumplido |
+| Primera carga (Lighthouse móvil) | 1,776 KiB | **324 KiB** | < 1.2 MB | Cumplido (-82 %) |
+| Lighthouse Performance (móvil) | **51** | **93** | — | +42 pts |
 | Lighthouse Accessibility | **96** | **100** | WCAG 2.2 AA | +4 pts |
 | Lighthouse Best Practices | **100** | **100** | — | Mantenido |
 | Lighthouse SEO | **100** | **100** | — | Mantenido |

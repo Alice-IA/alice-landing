@@ -131,12 +131,13 @@ components:
 
 **Creative North Star: "Editorial de luz con vidrio líquido sobre arte ilustrado"**
 
-Alice combina calma editorial con un sistema de luz continua: abre de día en el hero, descansa sobre papel limpio para la captura del panel (`#como-es`), despliega un carrusel de capacidades sobre el castillo diurno (`#capacidades`), cruza el atardecer en `#personalidad` (`alice-atardecer`), entra a la ventana nocturna en `#como-funciona` (`alice-ventana`) y desemboca mediante el cross-fade del castillo (`Castillo_dia` → `Castillo_noche`) en la noche editorial de memoria, privacidad, límites y acceso.
+Alice combina calma editorial con un sistema de luz continua: abre de día en el hero, descansa sobre papel limpio para la captura del panel (`#como-es`), despliega un carrusel de capacidades sobre el castillo diurno (`#capacidades`), cruza el atardecer en `#personalidad` (`alice-atardecer`), entra a la ventana nocturna en `#como-funciona` (`alice-ventana`) y pasa directamente a la noche editorial de aprendizaje continuo (`#aprende`, tarjetas grimorio), privacidad, límites y acceso (`#acceso` con castillos flotantes nocturnos).
 
 El patrón **liquid glass** es una decisión explícita de marca de Jesús (no una omisión ni adorno genérico). Se aplica con una única receta tokenizada y únicamente sobre superficies que tienen ilustración real detrás, respetando límites estrictos de contraste AA sobre el render, fallback sólido al 92 % sin soporte de `backdrop-filter` y cero desenfoque durante desplazamientos o transformaciones.
 
 **Key Characteristics:**
-- Narrativa lumínica continua: hero diurno → papel (`#como-es`) → carrusel sobre castillo (`#capacidades`) → atardecer (`#personalidad`) → ventana nocturna (`#como-funciona`) → cross-fade día/noche → tinta nocturna.
+- Narrativa lumínica continua: hero diurno → papel (`#como-es`) → carrusel sobre castillo (`#capacidades`) → atardecer (`#personalidad`) → ventana nocturna (`#como-funciona`) → tinta nocturna (`#aprende` grimorio, `#privacidad`, `#limites`, `#acceso` sobre `castillos`, `#preguntas`, `#invitacion`).
+- Barra de navegación transparente en el tope (`#top`) y al pasar sobre cualquier sección con ilustración de fondo (`data-nav-theme="transparent"`); mantiene su tinte semitransparente de papel (`is-day`) o tinta (`is-night`) sobre las secciones sólidas.
 - Liquid glass como patrón de marca acotado con una sola receta (`--glass-*`) y lista cerrada de aparición.
 - Dos familias tipográficas (`Newsreader` redonda sin itálica + `Hanken Grotesk`), sin monoespaciada decorativa.
 - La condición de beta privada se menciona una sola vez en todo el sitio (`#acceso`).
@@ -231,8 +232,9 @@ Prohibido: vidrio sobre fondo plano sin textura, vidrio dentro de vidrio, botone
 - Flechas circulares `48×48px` (ocultas en móvil `< 768px`), 6 botones de puntos (`44×44px` de área táctil) con `aria-current`, soporte de teclado (`ArrowLeft`/`ArrowRight` + foco en cada tarjeta) y respeto total a `prefers-reduced-motion`.
 
 ### Buttons & Navigation & FAQ
-- Botón primario píldora dorada (`#D9B56D` / `#0E1626`, altura mínima `44–50px`).
-- Nav adaptativa (`is-hero` / `is-day` / `is-night`) con menú móvil accesible (`Escape` cierra y devuelve foco).
+- Botón primario píldora dorada (`#D9B56D` / `#0E1626`, altura mínima `44–50px`) y píldora crema de ancho completo en `#acceso` (`#F4EBDD` / `#0E1626`).
+- Nav adaptativa por `data-nav-theme`: transparente (`is-hero`) en el tope y sobre toda sección con ilustración de fondo (`#top`, `#capacidades`, `#personalidad`, `#como-funciona`, `#acceso`, `#invitacion`), papel semitransparente (`is-day`) en `#como-es` y tinta semitransparente (`is-night`) en el resto; menú móvil accesible (`Escape` cierra y devuelve foco).
+- Tarjetas grimorio de 4 columnas en `#aprende` (marco interior grabado, 4 runas `✦` en esquinas, medallón dorado circular de `64px` e ícono SVG).
 - Preguntas frecuentes con `<details>` y `<summary>` nativos.
 
 ## Do's and Don'ts

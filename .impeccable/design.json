@@ -71,7 +71,8 @@
     "northStar": "Editorial de luz con vidrio líquido sobre arte ilustrado",
     "overview": "Alice combina calma editorial con un sistema de luz continua y el patrón liquid glass como decisión explícita de marca de Jesús, aplicado con una única receta tokenizada únicamente sobre superficies con ilustración real detrás.",
     "keyCharacteristics": [
-      "Narrativa lumínica continua: hero diurno -> papel (#como-es) -> carrusel sobre castillo (#capacidades) -> atardecer (#personalidad) -> ventana nocturna (#como-funciona) -> cross-fade -> tinta nocturna.",
+      "Narrativa lumínica continua: hero diurno -> papel (#como-es) -> carrusel sobre castillo (#capacidades) -> atardecer (#personalidad) -> ventana nocturna (#como-funciona) -> tinta nocturna (#aprende grimorio, #privacidad, #limites, #acceso sobre castillos, #preguntas, #invitacion).",
+      "Nav transparente en el tope y sobre cualquier sección con ilustración (data-nav-theme='transparent'); papel o tinta en el resto.",
       "Liquid glass como patrón de marca acotado con receta única (--glass-*) y lista cerrada de 4 ubicaciones.",
       "Dos familias tipográficas (Newsreader redonda sin itálica + Hanken Grotesk).",
       "La condición de beta privada se menciona una sola vez en todo el sitio (#acceso)."
