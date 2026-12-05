@@ -740,6 +740,26 @@ p {
     linear-gradient(180deg, rgba(14, 22, 38, 0.92) 0%, rgba(14, 22, 38, 0.62) 48%, rgba(14, 22, 38, 0.90) 100%);
 }
 
+/* Titular de "Lo que hace": dos líneas, con el corte después de "fastidiosas".
+   El salto solo se activa cuando la primera línea cabe en su columna. */
+.cap-title {
+  font-size: clamp(2rem, 3.6vw, 3rem);
+}
+
+/* Desde 560px hay ancho para la línea larga; en teléfono se deja fluir */
+@media (min-width: 560px) {
+  .cap-title__br {
+    display: inline;
+  }
+}
+
+@media (min-width: 900px) {
+  #capacidades .section-head--split {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+    gap: 56px;
+  }
+}
+
 /* Marquesina infinita: clon de fidelidad perfecta, apoyo sólo en transform */
 .cap-marquee {
   position: relative;
