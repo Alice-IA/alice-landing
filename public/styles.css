@@ -60,6 +60,15 @@ html {
   scroll-padding-top: calc(var(--nav-h) + 24px);
   background: var(--night);
   color-scheme: light dark;
+  /* Sin barra de scroll visible: en Windows ocupa 17px y corta el borde a
+     sangre de las escenas. El desplazamiento sigue funcionando con rueda,
+     teclado, barra espaciadora y gesto táctil. */
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+html::-webkit-scrollbar {
+  display: none;
 }
 
 body {
