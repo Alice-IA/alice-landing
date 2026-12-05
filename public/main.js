@@ -84,96 +84,41 @@
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', onScroll, { passive: true });
 
-  /* 4. Carrusel nativo de "Lo que hace" (scroll-snap, teclado, sin autoplay, sin blur al moverse) */
-  var carousel = document.querySelector('[data-carousel]');
-  if (carousel) {
-    var track = carousel.querySelector('[data-carousel-track]');
-    var cards = Array.prototype.slice.call(carousel.querySelectorAll('[data-carousel-card]'));
-    var dots = Array.prototype.slice.call(carousel.querySelectorAll('[data-carousel-dots] button'));
-    var prevBtn = carousel.querySelector('[data-carousel-prev]');
-    var nextBtn = carousel.querySelector('[data-carousel-next]');
-    var activeIndex = Math.max(cards.findIndex(function (c) { return c.hasAttribute('data-initial'); }), 0);
-    var scrollEndTimer = 0;
+  /* 4. Marquesina infinita de "Lo que hace" (sin flechas): se clona el grupo
+     para que el bucle no tenga costura y la velocidad se ajusta al ancho real */
+  var marquee = document.querySelector('[data-marquee]');
+  if (marquee) {
+    var mTrack = marquee.querySelector('[data-marquee-track]');
+    var mGroup = marquee.querySelector('[data-marquee-group]');
 
-    function setActive(idx) {
-      activeIndex = idx;
-      cards.forEach(function (card, i) {
-        card.classList.toggle('is-active', i === idx);
+    if (mTrack && mGroup) {
+      var mClone = mGroup.cloneNode(true);
+      mClone.setAttribute('aria-hidden', 'true');
+      mClone.removeAttribute('data-marquee-group');
+      Array.prototype.forEach.call(mClone.querySelectorAll('[tabindex]'), function (el) {
+        el.removeAttribute('tabindex');
       });
-      dots.forEach(function (dot, i) {
-        dot.setAttribute('aria-current', i === idx ? 'true' : 'false');
-      });
-    }
+      mTrack.appendChild(mClone);
+      mTrack.classList.add('is-marquee');
 
-    function scrollToCard(idx, instant) {
-      var target = (idx + cards.length) % cards.length;
-      setActive(target);
-      var card = cards[target];
-      if (!card || !track) return;
-      var behavior = (instant || reduceQ.matches) ? 'auto' : 'smooth';
-      var left = card.offsetLeft - (track.clientWidth - card.clientWidth) / 2;
-      track.scrollTo({ left: Math.max(left, 0), behavior: behavior });
-    }
+      var setMarqueeSpeed = function () {
+        var w = mGroup.getBoundingClientRect().width;
+        if (!w) return;
+        /* 42 px por segundo: se lee sin sentirse detenido */
+        mTrack.style.setProperty('--marquee-dur', (w / 42).toFixed(1) + 's');
+      };
+      setMarqueeSpeed();
+      window.addEventListener('resize', setMarqueeSpeed, { passive: true });
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(setMarqueeSpeed);
+      }
 
-    function nearestIndex() {
-      var center = track.scrollLeft + track.clientWidth / 2;
-      var best = activeIndex;
-      var bestDist = Infinity;
-      cards.forEach(function (card, i) {
-        var cCenter = card.offsetLeft + card.clientWidth / 2;
-        var dist = Math.abs(cCenter - center);
-        if (dist < bestDist) {
-          bestDist = dist;
-          best = i;
-        }
-      });
-      return best;
-    }
-
-    if (track && cards.length) {
-      /* Posiciona la tarjeta central inicial sin mover el scroll vertical de la página */
-      scrollToCard(activeIndex, true);
-      window.addEventListener('resize', function () { scrollToCard(activeIndex, true); }, { passive: true });
-
-      track.addEventListener('scroll', function () {
-        track.classList.add('is-scrolling');
-        clearTimeout(scrollEndTimer);
-        var idx = nearestIndex();
-        if (idx !== activeIndex) setActive(idx);
-        scrollEndTimer = setTimeout(function () {
-          track.classList.remove('is-scrolling');
-        }, 160);
-      }, { passive: true });
-
-      cards.forEach(function (card, i) {
-        card.addEventListener('click', function () {
-          if (i !== activeIndex) scrollToCard(i, false);
-        });
-        card.addEventListener('focus', function () {
-          if (i !== activeIndex) scrollToCard(i, false);
-        });
-      });
-
-      dots.forEach(function (dot, i) {
-        dot.addEventListener('click', function () { scrollToCard(i, false); });
-      });
-
-      if (prevBtn) prevBtn.addEventListener('click', function () { scrollToCard(activeIndex - 1, false); });
-      if (nextBtn) nextBtn.addEventListener('click', function () { scrollToCard(activeIndex + 1, false); });
-
-      carousel.addEventListener('keydown', function (e) {
-        if (e.key === 'ArrowLeft') {
-          e.preventDefault();
-          var prev = (activeIndex - 1 + cards.length) % cards.length;
-          scrollToCard(prev, false);
-          cards[prev].focus({ preventScroll: true });
-        } else if (e.key === 'ArrowRight') {
-          e.preventDefault();
-          var next = (activeIndex + 1) % cards.length;
-          scrollToCard(next, false);
-          cards[next].focus({ preventScroll: true });
-        }
-      });
+      /* Fuera de vista no se anima: es una tira en movimiento permanente */
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (entries) {
+          mTrack.classList.toggle('is-paused', !entries[0].isIntersecting);
+        }, { rootMargin: '120px' }).observe(marquee);
+      }
     }
   }
 

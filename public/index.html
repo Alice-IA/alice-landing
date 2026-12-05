@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Alice — Asistente personal con memoria que aprende de ti</title>
-<meta name="description" content="El futuro de la asistencia personal, diseñada para estar de tu lado. Alice recuerda lo que le cuentas y mejora con cada conversación.">
+<meta name="description" content="El futuro de la asistencia personal, diseñada para estar a tu lado. Alice recuerda lo que le cuentas y mejora con cada conversación.">
 <meta name="theme-color" content="#0E1626">
 <link rel="canonical" href="https://alice.mi-dominio.dev/">
 <meta property="og:title" content="Alice — Asistente personal con memoria que aprende de ti">
-<meta property="og:description" content="El futuro de la asistencia personal, diseñada para estar de tu lado. Recuerda lo que le cuentas y mejora con cada conversación.">
+<meta property="og:description" content="El futuro de la asistencia personal, diseñada para estar a tu lado. Recuerda lo que le cuentas y mejora con cada conversación.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://alice.mi-dominio.dev/">
 <meta property="og:locale" content="es_MX">
@@ -18,7 +18,7 @@
 <meta property="og:image:alt" content="Alice mirando un castillo flotante bajo un cielo azul de día.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Alice — Asistente personal con memoria que aprende de ti">
-<meta name="twitter:description" content="El futuro de la asistencia personal, diseñada para estar de tu lado.">
+<meta name="twitter:description" content="El futuro de la asistencia personal, diseñada para estar a tu lado.">
 <meta name="twitter:image" content="https://alice.mi-dominio.dev/assets/og-image.jpg">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="preload" as="image" type="image/avif" fetchpriority="high"
@@ -124,12 +124,12 @@ p{margin:0}
           de ti.
         </h1>
         <p class="hero__sub">
-          El futuro de la asistencia personal, diseñada para estar de tu lado.
+          El futuro de la asistencia personal, diseñada para estar a tu lado.
         </p>
         <div class="hero__actions">
           <a class="btn btn--gold btn--lg" href="#invitacion">
             Pide invitación
-            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            <!-- <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg> -->
           </a>
           <a class="btn btn--ghost-hero btn--lg" href="#como-es">Ver cómo es</a>
         </div>
@@ -138,9 +138,9 @@ p{margin:0}
       <ul class="hero__chips" aria-label="Canales y pilares de Alice">
         <li class="chip">
           <svg class="chip__star" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 0L7.4 4.6L12 6L7.4 7.4L6 12L4.6 7.4L0 6L4.6 4.6Z"/></svg>
-          <span>App</span>
+          <span>WhatsApp · Telegram · Discord</span>
         </li>
-        <li class="chip">
+        <!-- <li class="chip">
           <svg class="chip__star" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 0L7.4 4.6L12 6L7.4 7.4L6 12L4.6 7.4L0 6L4.6 4.6Z"/></svg>
           <span>WhatsApp</span>
         </li>
@@ -151,7 +151,7 @@ p{margin:0}
         <li class="chip">
           <svg class="chip__star" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 0L7.4 4.6L12 6L7.4 7.4L6 12L4.6 7.4L0 6L4.6 4.6Z"/></svg>
           <span>Discord</span>
-        </li>
+        </li> -->
         <li class="chip">
           <svg class="chip__star" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 0L7.4 4.6L12 6L7.4 7.4L6 12L4.6 7.4L0 6L4.6 4.6Z"/></svg>
           <span>Sandbox privado 24/7</span>
@@ -204,60 +204,45 @@ p{margin:0}
       </div>
     </div>
 
-    <div class="cap-carousel" data-carousel role="region" aria-roledescription="carrusel" aria-label="Capacidades de Alice">
-      <button class="cap-arrow cap-arrow--prev" type="button" data-carousel-prev aria-label="Capacidad anterior">
-        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
-      </button>
+    <div class="cap-marquee" data-marquee role="region" aria-label="Capacidades de Alice">
+      <div class="cap-track" data-marquee-track>
+        <div class="cap-group" data-marquee-group>
+          <article class="cap-card" tabindex="0">
+            <h3>Investiga y compara por ti</h3>
+            <p>Busca en la web, navega sitios y compara opciones reales para que elijas sin abrir veinte pestañas.</p>
+            <p class="cap-card__eg">Le pides una lámpara y vuelve con precios, envíos y tiempos de entrega.</p>
+          </article>
 
-      <div class="cap-track" data-carousel-track>
-        <article class="cap-card" tabindex="0" data-carousel-card data-title="Investiga y compara por ti">
-          <h3>Investiga y compara por ti</h3>
-          <p>Busca en la web, navega sitios y compara opciones reales para que elijas sin abrir veinte pestañas.</p>
-          <p class="cap-card__eg">Le pides una lámpara y vuelve con precios, envíos y tiempos de entrega.</p>
-        </article>
+          <article class="cap-card" tabindex="0">
+            <h3>Recuerda lo importante</h3>
+            <p>Guarda tus proyectos, preferencias y contexto para usarlos desde la siguiente charla sin que repitas nada.</p>
+            <p class="cap-card__eg">Conoce tu horario y tus pendientes de la semana desde el primer saludo.</p>
+          </article>
 
-        <article class="cap-card is-active" tabindex="0" data-carousel-card data-initial="true" data-title="Recuerda lo importante">
-          <h3>Recuerda lo importante</h3>
-          <p>Guarda tus proyectos, preferencias y contexto para usarlos desde la siguiente charla sin que repitas nada.</p>
-          <p class="cap-card__eg">Conoce tu horario y tus pendientes de la semana desde el primer saludo.</p>
-        </article>
+          <article class="cap-card" tabindex="0">
+            <h3>Se anticipa a tiempo</h3>
+            <p>Te escribe sola cuando algo requiere atención: recordatorios, avisos y seguimiento sin que le preguntes.</p>
+            <p class="cap-card__eg">Le cuentas que el miércoles tienes examen y media hora antes ya te avisó.</p>
+          </article>
 
-        <article class="cap-card" tabindex="0" data-carousel-card data-title="Se anticipa a tiempo">
-          <h3>Se anticipa a tiempo</h3>
-          <p>Te escribe sola cuando algo requiere atención: recordatorios, avisos y seguimiento sin que le preguntes.</p>
-          <p class="cap-card__eg">Le cuentas que el miércoles tienes examen y media hora antes ya te avisó.</p>
-        </article>
+          <article class="cap-card" tabindex="0">
+            <h3>Organiza tu semana</h3>
+            <p>Acomoda horarios y pendientes en tu calendario, con color por materia y alertas cuando toca moverte.</p>
+            <p class="cap-card__eg">Siete materias y tus entregas, cada una en su bloque.</p>
+          </article>
 
-        <article class="cap-card" tabindex="0" data-carousel-card data-title="Organiza tu semana">
-          <h3>Organiza tu semana</h3>
-          <p>Acomoda horarios y pendientes en tu calendario, con color por materia y alertas cuando toca moverte.</p>
-          <p class="cap-card__eg">Siete materias y tus entregas, cada una en su bloque.</p>
-        </article>
+          <article class="cap-card" tabindex="0">
+            <h3>Te contesta el correo</h3>
+            <p>Revisa tu bandeja, separa lo urgente y deja listo cada borrador para que tú decidas antes de enviar.</p>
+            <p class="cap-card__eg">Resume los correos del día y prepara la respuesta en tu tono.</p>
+          </article>
 
-        <article class="cap-card" tabindex="0" data-carousel-card data-title="Te contesta el correo">
-          <h3>Te contesta el correo</h3>
-          <p>Revisa tu bandeja, separa lo urgente y deja listo cada borrador para que tú decidas antes de enviar.</p>
-          <p class="cap-card__eg">Resume los correos del día y prepara la respuesta en tu tono.</p>
-        </article>
-
-        <article class="cap-card" tabindex="0" data-carousel-card data-title="Te arma tus entregas">
-          <h3>Te arma tus entregas</h3>
-          <p>Convierte un tema en un documento en Word, PDF o Docs escrito a tu manera y con el formato pedido.</p>
-          <p class="cap-card__eg">Respeta fuente, interlineado y extensión desde el primer borrador.</p>
-        </article>
-      </div>
-
-      <button class="cap-arrow cap-arrow--next" type="button" data-carousel-next aria-label="Siguiente capacidad">
-        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-      </button>
-
-      <div class="cap-dots" role="group" aria-label="Elegir capacidad" data-carousel-dots>
-        <button class="cap-dot" type="button" data-index="0" aria-label="Ir a Investiga y compara por ti" aria-current="false"><span aria-hidden="true"></span></button>
-        <button class="cap-dot" type="button" data-index="1" aria-label="Ir a Recuerda lo importante" aria-current="true"><span aria-hidden="true"></span></button>
-        <button class="cap-dot" type="button" data-index="2" aria-label="Ir a Se anticipa a tiempo" aria-current="false"><span aria-hidden="true"></span></button>
-        <button class="cap-dot" type="button" data-index="3" aria-label="Ir a Organiza tu semana" aria-current="false"><span aria-hidden="true"></span></button>
-        <button class="cap-dot" type="button" data-index="4" aria-label="Ir a Te contesta el correo" aria-current="false"><span aria-hidden="true"></span></button>
-        <button class="cap-dot" type="button" data-index="5" aria-label="Ir a Te arma tus entregas" aria-current="false"><span aria-hidden="true"></span></button>
+          <article class="cap-card" tabindex="0">
+            <h3>Te arma tus entregas</h3>
+            <p>Convierte un tema en un documento en Word, PDF o Docs escrito a tu manera y con el formato pedido.</p>
+            <p class="cap-card__eg">Respeta fuente, interlineado y extensión desde el primer borrador.</p>
+          </article>
+        </div>
       </div>
     </div>
   </section>
@@ -302,6 +287,40 @@ p{margin:0}
     </div>
   </section>
 
+    <!-- 7. PRIVACIDAD (NOCHE · TINTA) -->
+  <section class="section theme-night section--ruled-night" id="privacidad" data-nav-theme="night">
+    <div class="wrap split-editorial">
+      <div class="split-editorial__lead" data-reveal>
+        <h2 class="section__title">Lo que le cuentas se queda <span class="accent-word">contigo.</span></h2>
+        <p class="section__lede">
+          Tu memoria vive aparte y cada decisión delicada pasa primero por tus manos.
+        </p>
+        <p class="honest-note">
+          <strong>Nota transparente:</strong> tu memoria vive en tu sandbox privado, pero el procesamiento de los mensajes ocurre en servicios de terceros con sus propias políticas de privacidad.
+        </p>
+      </div>
+
+      <div class="priv-list">
+        <article class="priv-item" data-reveal>
+          <h3>Sandbox privado 24/7</h3>
+          <p>Cada persona tiene su propio espacio aislado en el servidor del proyecto. Tu memoria nunca se mezcla con la de nadie más.</p>
+        </article>
+        <article class="priv-item" data-reveal>
+          <h3>Sin nube corporativa</h3>
+          <p>Tus datos viven en un servidor propio, en disco local, fuera de la infraestructura de una gran empresa tecnológica.</p>
+        </article>
+        <article class="priv-item" data-reveal>
+          <h3>Tú decides qué olvida</h3>
+          <p>Le pides que olvide algo puntual y lo borra. El agente completo, con su memoria e historial, se puede eliminar del servidor cuando quieras.</p>
+        </article>
+        <article class="priv-item" data-reveal>
+          <h3>Nada sensible sin permiso</h3>
+          <p>Enviar mensajes, borrar archivos tuyos o hacer una compra siempre requiere tu aprobación previa y deja registro claro de lo ocurrido.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
   <!-- 5. CÓMO FUNCIONA (ALICE VENTANA + 3 TARJETAS LIQUID GLASS) -->
   <section class="section how-section theme-night" id="como-funciona" data-nav-theme="transparent">
     <picture class="how-section__bg" aria-hidden="true">
@@ -312,7 +331,7 @@ p{margin:0}
 
     <div class="wrap">
       <div class="section-head">
-        <p class="eyebrow">Cómo funciona</p>
+        <!-- <p class="eyebrow">Cómo funciona</p> -->
         <h2 class="section__title">Tres pasos, y ya<br>te <em class="accent-word">conoce.</em></h2>
       </div>
 
@@ -414,42 +433,9 @@ p{margin:0}
     </div>
   </section>
 
-  <!-- 7. PRIVACIDAD (NOCHE · TINTA) -->
-  <section class="section theme-night section--ruled-night" id="privacidad" data-nav-theme="night">
-    <div class="wrap split-editorial">
-      <div class="split-editorial__lead" data-reveal>
-        <h2 class="section__title">Lo que le cuentas se queda <span class="accent-word">contigo.</span></h2>
-        <p class="section__lede">
-          Tu memoria vive aparte y cada decisión delicada pasa primero por tus manos.
-        </p>
-        <p class="honest-note">
-          <strong>Nota transparente:</strong> tu memoria vive en tu sandbox privado, pero el procesamiento de los mensajes ocurre en servicios de terceros con sus propias políticas de privacidad.
-        </p>
-      </div>
-
-      <div class="priv-list">
-        <article class="priv-item" data-reveal>
-          <h3>Sandbox privado 24/7</h3>
-          <p>Cada persona tiene su propio espacio aislado en el servidor del proyecto. Tu memoria nunca se mezcla con la de nadie más.</p>
-        </article>
-        <article class="priv-item" data-reveal>
-          <h3>Sin nube corporativa</h3>
-          <p>Tus datos viven en un servidor propio, en disco local, fuera de la infraestructura de una gran empresa tecnológica.</p>
-        </article>
-        <article class="priv-item" data-reveal>
-          <h3>Tú decides qué olvida</h3>
-          <p>Le pides que olvide algo puntual y lo borra. El agente completo, con su memoria e historial, se puede eliminar del servidor cuando quieras.</p>
-        </article>
-        <article class="priv-item" data-reveal>
-          <h3>Nada sensible sin permiso</h3>
-          <p>Enviar mensajes, borrar archivos tuyos o hacer una compra siempre requiere tu aprobación previa y deja registro claro de lo ocurrido.</p>
-        </article>
-      </div>
-    </div>
-  </section>
 
   <!-- 8. LÍMITES (NOCHE · SUPERFICIE HONESTA CON PESO EDITORIAL) -->
-  <section class="section theme-night-elevated" id="limites" data-nav-theme="night">
+  <!-- <section class="section theme-night-elevated" id="limites" data-nav-theme="night">
     <div class="wrap">
       <div class="section-head section-head--split" data-reveal>
         <h2 class="section__title">Lo que Alice <span class="accent-word">no</span> hace.</h2>
@@ -467,7 +453,7 @@ p{margin:0}
         <li data-reveal>Su memoria es constante, no perfecta; a veces necesita que le recuerdes un dato.</li>
       </ul>
     </div>
-  </section>
+  </section> -->
 
   <!-- 9. ACCESO (VERSIÓN ANTERIOR CON CASTILLOS FLOTANTES · ÚNICA MENCIÓN DE BETA) -->
   <section class="section theme-night acceso-section" id="acceso" data-nav-theme="transparent">
