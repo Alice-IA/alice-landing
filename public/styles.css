@@ -904,8 +904,10 @@ p {
   object-position: 82% 52%;
 }
 
-/* La escena nace desde el castillo de la sección anterior, sin costura */
-.persona-section__bg img,
+/* La escena nace desde el castillo de la sección anterior, sin costura.
+   La máscara va en el contenedor para que el degradado se mida desde el
+   borde superior de la sección, no desde el de la imagen. */
+.persona-section__bg,
 .persona-section__scrim {
   -webkit-mask-image: linear-gradient(180deg, transparent 0, var(--ink) var(--blend));
   mask-image: linear-gradient(180deg, transparent 0, var(--ink) var(--blend));
@@ -924,6 +926,13 @@ p {
 @media (min-width: 960px) {
   .persona-section__bg img {
     object-position: 28% 58%;
+    /* La escena se ancla abajo y conserva la escala del diseño original:
+       sin esto, la sección más alta ampliaba la imagen y el sol crecía */
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: auto;
   }
 }
 
@@ -986,6 +995,10 @@ p {
     min-height: 760px;
   }
 
+  .persona-heading {
+    margin-top: -64px;
+  }
+
   .persona-mobile-plate {
     display: none;
   }
@@ -1012,14 +1025,14 @@ p {
   font-size: 1.5rem;
   font-weight: 600;
   line-height: 1.16;
-  color: var(--ink);
+  color: #ffffff;
 }
 
 .persona-cards .glass-card p {
   margin-top: 8px;
   font-size: 1rem;
   line-height: 1.55;
-  color: var(--ink);
+  color: #ffffff;
 }
 
 /* Vidrio de "Personalidad": más transparente en reposo, recupera el tinte
