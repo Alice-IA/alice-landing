@@ -691,16 +691,23 @@ p {
   color: var(--night-muted);
 }
 
-/* ============ 2. Así se ve (Panel 2x) ============ */
+/* ============ 2. Así se ve (Demo de Alice Desktop) ============ */
 .panel-figure {
   margin: 0;
 }
 
-.panel-figure__img {
+.panel-figure__video,
+.panel-figure__poster {
+  display: block;
   width: 100%;
+  height: auto;
   border-radius: var(--radius);
   border: 1px solid var(--border-day-strong);
   background: var(--night);
+}
+
+.panel-figure__poster {
+  display: none;
 }
 
 .panel-figure__cap {
@@ -875,6 +882,10 @@ p {
 .persona-section {
   /* Cuánto sube esta sección sobre la anterior para fundir las dos escenas */
   --blend: 110px;
+  --frame-x: clamp(16px, 3.6vw, 56px);
+  --frame-top: calc(var(--blend) + 24px);
+  --frame-bottom: 32px;
+  --frame-pad: 32px;
   position: relative;
   overflow: hidden;
   isolation: isolate;
@@ -883,9 +894,19 @@ p {
   z-index: 1;
 }
 
+@media (min-width: 768px) {
+  .persona-section {
+    --frame-bottom: 40px;
+    --frame-pad: 40px;
+  }
+}
+
 @media (min-width: 960px) {
   .persona-section {
     --blend: 220px;
+    --frame-top: calc(var(--blend) - 56px);
+    --frame-bottom: 64px;
+    --frame-pad: 48px;
   }
 }
 
@@ -913,11 +934,11 @@ p {
   mask-image: linear-gradient(180deg, transparent 0, var(--ink) var(--blend));
 }
 
-/* Marco de oro: línea fina dentro de la escena, por debajo de la unión */
+/* Marco de oro centrado con todo el contenido en la escena */
 .persona-section::after {
   content: "";
   position: absolute;
-  inset: calc(var(--blend) + 20px) clamp(10px, 1.6vw, 26px) clamp(10px, 1.6vw, 26px);
+  inset: var(--frame-top) var(--frame-x) var(--frame-bottom);
   border: 1px solid rgba(217, 181, 109, 0.5);
   pointer-events: none;
   z-index: 3;
@@ -925,13 +946,13 @@ p {
 
 @media (min-width: 960px) {
   .persona-section__bg img {
-    object-position: 28% 58%;
-    /* La escena se ancla abajo y conserva la escala del diseño original:
-       sin esto, la sección más alta ampliaba la imagen y el sol crecía */
+    object-position: 28% 100%;
+    /* La escena se ancla abajo y conserva la escala del diseño original */
     position: absolute;
     left: 0;
     bottom: 0;
     width: 100%;
+    min-height: 100%;
     height: auto;
   }
 }
@@ -954,9 +975,10 @@ p {
 }
 
 .persona-layout {
+  width: min(100% - (var(--frame-x) * 2) - 32px, var(--wrap));
   display: grid;
   gap: 28px;
-  padding: calc(64px + var(--blend)) 0 72px;
+  padding: calc(var(--frame-top) + var(--frame-pad)) 0 calc(var(--frame-bottom) + var(--frame-pad));
 }
 
 .persona-mobile-plate {
@@ -976,8 +998,8 @@ p {
 
 @media (min-width: 768px) {
   .persona-layout {
+    width: min(100% - (var(--frame-x) * 2) - 64px, var(--wrap));
     gap: 36px;
-    padding: calc(80px + var(--blend)) 0 88px;
   }
 
   .persona-mobile-plate img {
@@ -990,13 +1012,13 @@ p {
   .persona-layout {
     grid-template-columns: 0.9fr 1.1fr;
     gap: 64px;
-    align-items: start;
-    padding: calc(120px + var(--blend)) 0 136px;
-    min-height: 760px;
+    align-items: center;
+    min-height: 780px;
   }
 
   .persona-heading {
-    margin-top: -64px;
+    align-self: start;
+    margin-top: 0;
   }
 
   .persona-mobile-plate {
@@ -1771,6 +1793,14 @@ p {
 
   .hero__clouds {
     animation: none;
+  }
+
+  .panel-figure__video {
+    display: none;
+  }
+
+  .panel-figure__poster {
+    display: block;
   }
 
   .js-reveal {

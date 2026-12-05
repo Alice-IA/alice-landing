@@ -175,13 +175,19 @@ p{margin:0}
       </div>
 
       <figure class="panel-figure" data-reveal>
-        <picture>
-          <source type="image/avif" srcset="assets/alice-panel-768.avif 768w, assets/alice-panel-1280.avif 1280w, assets/alice-panel-1920.avif 1920w" sizes="(max-width: 1200px) 100vw, 1200px">
-          <source type="image/webp" srcset="assets/alice-panel-768.webp 768w, assets/alice-panel-1280.webp 1280w, assets/alice-panel-1920.webp 1920w" sizes="(max-width: 1200px) 100vw, 1200px">
-          <img class="panel-figure__img" src="assets/alice-panel-1280.webp" width="1920" height="1365" loading="lazy" decoding="async"
-               alt="Panel de Alice mostrando una conversación activa, avance de tareas al 80 por ciento, cambios recientes en su memoria y un aviso de agenda.">
-        </picture>
-        <figcaption class="panel-figure__cap">Panel de Alice: conversación, avance en curso, memoria actualizada y avisos diarios.</figcaption>
+        <video class="panel-figure__video"
+               poster="assets/desktop-demo-poster.webp"
+               width="1920" height="1080"
+               muted loop playsinline preload="none"
+               aria-label="Demostración de Alice Desktop: una conversación real, con la respuesta de Alice apareciendo en el panel.">
+          <source src="assets/desktop-demo.mp4" type="video/mp4">
+        </video>
+        <img class="panel-figure__poster"
+             src="assets/desktop-demo-poster.webp"
+             width="1920" height="1080"
+             decoding="async"
+             alt="Demostración de Alice Desktop: una conversación real, con la respuesta de Alice apareciendo en el panel.">
+        <figcaption class="panel-figure__cap">Alice Desktop en acción: una consulta real sobre pendientes de mañana y su respuesta inmediata.</figcaption>
       </figure>
     </div>
   </section>
@@ -277,7 +283,7 @@ p{margin:0}
         </article>
         <article class="glass-card glass-card--day">
           <h3>Tiene su propio horario.</h3>
-          <p>Se despierta sola cuando hay un pendiente y actúa en el momento adecuado.</p>
+          <p>Se despierta sola cuando hay un pendiente y actúa en el momento.</p>
         </article>
         <article class="glass-card glass-card--day">
           <h3>Entiende cómo te sientes.</h3>
@@ -293,29 +299,29 @@ p{margin:0}
       <div class="split-editorial__lead" data-reveal>
         <h2 class="section__title">Lo que le cuentas se queda <span class="accent-word">contigo.</span></h2>
         <p class="section__lede">
-          Tu memoria vive aparte y cada decisión delicada pasa primero por tus manos.
+          Tu memoria vive aparte y cada decisión pasa primero por tus manos.
         </p>
         <p class="honest-note">
-          <strong>Nota transparente:</strong> tu memoria vive en tu sandbox privado, pero el procesamiento de los mensajes ocurre en servicios de terceros con sus propias políticas de privacidad.
+          <strong>Nota:</strong> tu memoria vive en tu sandbox privado, pero el procesamiento de los mensajes ocurre en servicios de terceros con sus propias políticas de privacidad.
         </p>
       </div>
 
       <div class="priv-list">
         <article class="priv-item" data-reveal>
           <h3>Sandbox privado 24/7</h3>
-          <p>Cada persona tiene su propio espacio aislado en el servidor del proyecto. Tu memoria nunca se mezcla con la de nadie más.</p>
+          <p>Cada persona tiene su propio espacio aislado.</p>
         </article>
         <article class="priv-item" data-reveal>
-          <h3>Sin nube corporativa</h3>
+          <h3>Sin mezclar datos</h3>
           <p>Tus datos viven en un servidor propio, en disco local, fuera de la infraestructura de una gran empresa tecnológica.</p>
         </article>
         <article class="priv-item" data-reveal>
           <h3>Tú decides qué olvida</h3>
-          <p>Le pides que olvide algo puntual y lo borra. El agente completo, con su memoria e historial, se puede eliminar del servidor cuando quieras.</p>
+          <p>Le pides que olvide algo y lo borra. El agente completo, con su memoria e historial, se puede eliminar del servidor cuando quieras.</p>
         </article>
         <article class="priv-item" data-reveal>
           <h3>Nada sensible sin permiso</h3>
-          <p>Enviar mensajes, borrar archivos tuyos o hacer una compra siempre requiere tu aprobación previa y deja registro claro de lo ocurrido.</p>
+          <p>Enviar mensajes, borrar archivos o hacer una compra siempre requiere tu aprobación y deja registro de lo ocurrido.</p>
         </article>
       </div>
     </div>
@@ -338,18 +344,18 @@ p{margin:0}
       <ol class="steps">
         <li>
           <span class="steps__n">01</span>
-          <h3>Pides invitación</h3>
-          <p>Deja tu nombre y tu correo. Recibes tu propia Alice.</p>
+          <h3>Pide invitación</h3> <!-- Crea una cuenta  -->
+          <p>Registrate, deja tu nombre, correo y por qué quieres a Alice.</p>
         </li>
         <li>
           <span class="steps__n">02</span>
-          <h3>Le cuentas lo que importa</h3>
-          <p>Por texto, o con un mensaje de voz por WhatsApp. Ella empieza a recordar desde el primer mensaje.</p>
+          <h3>Registra el codigo promocional</h3> <!-- Realiza el pago  -->
+          <p>Recibe el código promocional y regístralo para acceder a Alice.</p>
         </li>
         <li>
           <span class="steps__n">03</span>
-          <h3>Se anticipa</h3>
-          <p>Te ayuda hoy, te avisa mañana y anticipa lo que viene. Sin que se lo pidas otra vez.</p>
+          <h3>Cuentale sobre ti</h3> <!-- Cuentale sobre ti  -->
+          <p>Por texto, o con un mensaje de voz por WhatsApp. Ella empieza a conocerte desde el primer mensaje.</p>
         </li>
       </ol>
     </div>
@@ -361,7 +367,7 @@ p{margin:0}
       <div class="section-head">
         <h2 class="section__title">Aprende mientras<br><span class="accent-word">duermes.</span></h2>
         <p class="section__lede aprende-section__lede">
-          Casi todos los asistentes solo trabajan cuando les escribes. Alice recuerda y ordena lo hablado mientras no están conversando, para llegar mejor preparada a la siguiente charla.
+          Casi todos los asistentes solo trabajan cuando les escribes. Alice recuerda y ordena tus ideas mientras no están conversando.
         </p>
       </div>
 
@@ -377,7 +383,7 @@ p{margin:0}
             En sus ratos libres revisa lo que le contaste, saca conclusiones y las guarda. Cuando vuelves a escribirle, el trabajo de pensar ya está hecho.
           </p>
           <p class="grimoire-card__eg">
-            Recuerda y ordena lo hablado mientras no están conversando, aprendiendo de su propia experiencia contigo.
+            Recuerda y ordena lo hablado mientras no están conversando, aprendiendo de su propia experiencia.
           </p>
         </article>
 
@@ -469,7 +475,7 @@ p{margin:0}
       <div class="plans">
         <article class="plan plan--now">
           <div class="plan__head">
-            <h3>Acceso de amigos</h3>
+            <h3>Acceso por invitación</h3>
             <p class="plan__figure">Gratis</p>
           </div>
           <ul class="plan__ticks">
@@ -484,12 +490,12 @@ p{margin:0}
         <article class="plan">
           <div class="plan__head">
             <h3>Cuota mensual</h3>
-            <p class="plan__figure">50 M <span class="plan__unit">tokens al mes</span></p>
+            <p class="plan__figure">$ 20 <span class="plan__unit">dolares al mes</span></p>
           </div>
           <ul class="plan__ticks">
-            <li>Disponible en la apertura general</li>
+            <li>Disponible proximamente</li>
             <li>Cuota de uso mensual incluida</li>
-            <li>Precio por anunciar</li>
+            <li>Pago por uso para modelos adicionales o excedentes</li>
           </ul>
           <a class="btn btn--ghost-night" href="#invitacion">Únete a la lista</a>
         </article>
@@ -513,28 +519,28 @@ p{margin:0}
             <span>¿Recuerda todo lo que le digo?</span>
             <svg class="faq__plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
           </summary>
-          <p>Guarda lo que le cuentas y lo que le sirve para ayudarte mejor. Si le pides olvidar algo puntual, lo borra.</p>
+          <p>Guarda lo que le cuentas y lo que le sirve para ayudarte mejor. Si le pides olvidar algo, lo borra.</p>
         </details>
         <details data-reveal>
           <summary>
             <span>¿En qué se diferencia de un chat convencional?</span>
             <svg class="faq__plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
           </summary>
-          <p>En la memoria y la constancia. No arrancas de cero cada vez: te conoce, ordena lo hablado y mejora con cada conversación.</p>
+          <p>En la memoria y la constancia. No arrancas de cero cada vez: te conoce y mejora con cada conversación. Ademas, es capaz de aprender de su experiencia para anticiparse y ofrecer respuestas más personalizadas y útiles.</p>
         </details>
         <details data-reveal>
           <summary>
             <span>¿Es gratis?</span>
             <svg class="faq__plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
           </summary>
-          <p>El acceso por invitación es gratis. Después habrá una cuota mensual de 50 millones de tokens.</p>
+          <p>El acceso por invitación es gratis. Después habrá una cuota mensual de $20 dólares.</p>
         </details>
         <details data-reveal>
           <summary>
             <span>¿Con quién comparte mis datos?</span>
             <svg class="faq__plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
           </summary>
-          <p>Alice vive en tu sandbox privado, en el servidor del proyecto. El procesamiento de los mensajes ocurre en servicios de terceros con sus propias políticas de privacidad.</p>
+          <p>Alice vive en tu sandbox privado. El procesamiento de los mensajes ocurre en servicios de terceros con sus propias políticas de privacidad.</p>
         </details>
         <details data-reveal>
           <summary>
@@ -555,16 +561,16 @@ p{margin:0}
     <div class="wrap cta-final__inner">
       <div class="cta-final__head" data-reveal>
         <h2 class="cta-final__title">¿Listo para vivir<br>esta aventura <em class="accent-word">juntos?</em></h2>
-        <p class="cta-final__sub">Deja tu nombre y tu correo. Te aviso cuando haya lugar.</p>
+        <p class="cta-final__sub">Deja tu nombre y tu correo.</p>
       </div>
 
       <div class="cta-final__foot" data-reveal>
         <p class="cta-final__note">
-          Solo uso tu correo para avisarte del acceso. Puedes pedir que lo borre cuando quieras.
+          Tu correo solo es utilizado para notificarte del acceso. Puedes pedir que lo borre en cualquier momento.
         </p>
         <a class="btn btn--gold btn--lg" href="#" data-form>
           Pide invitación
-          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          <!-- <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg> -->
         </a>
       </div>
     </div>
@@ -580,5 +586,16 @@ p{margin:0}
 </footer>
 
 <script src="main.js" defer></script>
+<script>
+(() => {
+  const video = document.querySelector('.panel-figure__video');
+  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (!video || !('IntersectionObserver' in window) || (reduce && reduce.matches)) return;
+  new IntersectionObserver(([entry]) => {
+    if (entry.isIntersecting && !(reduce && reduce.matches)) video.play().catch(() => {});
+    else if (!video.paused) video.pause();
+  }, { threshold: 0.35 }).observe(video);
+})();
+</script>
 </body>
 </html>
