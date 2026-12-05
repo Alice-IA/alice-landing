@@ -716,6 +716,17 @@ p {
   isolation: isolate;
 }
 
+/* Aire bajo la marquesina: la sección siguiente sube hasta aquí y se funde */
+.cap-section {
+  padding-bottom: 170px;
+}
+
+@media (min-width: 960px) {
+  .cap-section {
+    padding-bottom: 300px;
+  }
+}
+
 .cap-section__bg {
   position: absolute;
   inset: 0;
@@ -862,10 +873,20 @@ p {
 
 /* ============ 4. Personalidad única (alice-atardecer + 3 tarjetas liquid glass) ============ */
 .persona-section {
+  /* Cuánto sube esta sección sobre la anterior para fundir las dos escenas */
+  --blend: 110px;
   position: relative;
   overflow: hidden;
   isolation: isolate;
   padding: 0;
+  margin-top: calc(var(--blend) * -1);
+  z-index: 1;
+}
+
+@media (min-width: 960px) {
+  .persona-section {
+    --blend: 220px;
+  }
 }
 
 .persona-section__bg {
@@ -881,6 +902,23 @@ p {
   object-fit: cover;
   /* Móvil y tablet: el fondo tras las tarjetas muestra el castillo dorado al atardecer */
   object-position: 82% 52%;
+}
+
+/* La escena nace desde el castillo de la sección anterior, sin costura */
+.persona-section__bg img,
+.persona-section__scrim {
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, var(--ink) var(--blend));
+  mask-image: linear-gradient(180deg, transparent 0, var(--ink) var(--blend));
+}
+
+/* Marco de oro: línea fina dentro de la escena, por debajo de la unión */
+.persona-section::after {
+  content: "";
+  position: absolute;
+  inset: calc(var(--blend) + 20px) clamp(10px, 1.6vw, 26px) clamp(10px, 1.6vw, 26px);
+  border: 1px solid rgba(217, 181, 109, 0.5);
+  pointer-events: none;
+  z-index: 3;
 }
 
 @media (min-width: 960px) {
@@ -909,7 +947,7 @@ p {
 .persona-layout {
   display: grid;
   gap: 28px;
-  padding: 64px 0 72px;
+  padding: calc(64px + var(--blend)) 0 72px;
 }
 
 .persona-mobile-plate {
@@ -930,7 +968,7 @@ p {
 @media (min-width: 768px) {
   .persona-layout {
     gap: 36px;
-    padding: 80px 0 88px;
+    padding: calc(80px + var(--blend)) 0 88px;
   }
 
   .persona-mobile-plate img {
@@ -944,7 +982,7 @@ p {
     grid-template-columns: 0.9fr 1.1fr;
     gap: 64px;
     align-items: start;
-    padding: 120px 0 136px;
+    padding: calc(120px + var(--blend)) 0 136px;
     min-height: 760px;
   }
 
