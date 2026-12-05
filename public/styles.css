@@ -1034,6 +1034,42 @@ p {
   color: var(--ink);
 }
 
+/* Vidrio de "Personalidad": más transparente en reposo, recupera el tinte
+   de marca al pasar el cursor y crece un poco. El tinte vive en una variable
+   local para no tocar la receta global del resto del sitio. */
+.persona-cards .glass-card--day {
+  --card-tint: rgba(255, 251, 244, 0.44);
+  background: var(--card-tint);
+  transition:
+    background-color 260ms var(--ease),
+    transform 260ms var(--ease),
+    box-shadow 260ms var(--ease),
+    border-color 260ms var(--ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .persona-cards .glass-card--day:hover,
+  .persona-cards .glass-card--day:focus-within {
+    --card-tint: rgba(255, 251, 244, 0.60);
+    background: var(--card-tint);
+    transform: scale(1.022);
+    box-shadow:
+      inset 0 1px 0 var(--glass-edge),
+      0 32px 70px -30px rgba(14, 22, 38, 0.55);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .persona-cards .glass-card--day {
+    transition: background-color 260ms var(--ease), box-shadow 260ms var(--ease);
+  }
+
+  .persona-cards .glass-card--day:hover,
+  .persona-cards .glass-card--day:focus-within {
+    transform: none;
+  }
+}
+
 /* ============ 5. Cómo funciona (alice-ventana al 24% + 3 tarjetas liquid glass) ============ */
 .how-section {
   position: relative;
